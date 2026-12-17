@@ -131,7 +131,7 @@
       const startHour = twilight(from) === 1 ? (hour < 12 ? 5.1 : 18.9) : from
       const endHour = twilight(hour) === 1 ? (startHour < 12 ? 5.1 : 18.9) : hour
       transition = { start: performance.now(), from: startHour, to: endHour,
-        duration: Math.abs(endHour-startHour) > 5 ? 6200 : 5200 }
+        duration: Math.abs(endHour-startHour) > 5 ? 5000 : 4200 }
     }
 
     const next = scenes[(scenes.indexOf(scene) + 1) % scenes.length]
@@ -355,18 +355,16 @@
     ctx.drawImage(water,0,height*.747,width,height*.253)
   }
 
-  // Wait for a quiet stretch of open water. The short manual dusk sequence
-  // gets a single opportunity, rather than a timer that runs into night.
+  // Start the pair as sunset is selected or begins on the local clock.
   let nextLeap = 0, leapStart = null, lastLeap = -Infinity
-  function dolphinPair(t, h, duskElapsed) {
-    if (h < 16.5 || h >= 18.9) {
+  function dolphinPair(t, scene) {
+    if (scene !== 'sunset') {
       nextLeap = 0
       leapStart = null
       return null
     }
-    if (!nextLeap) nextLeap = t + 24
-    const duskWindow = duskElapsed >= 1 && duskElapsed < 1.4 && t-lastLeap > 24
-    if ((t >= nextLeap && h < 18.85) || duskWindow) {
+    if (!nextLeap) nextLeap = t + .45
+    if (t >= nextLeap) {
       leapStart = lastLeap = t
       nextLeap = t + 95 + Math.random()*45
     }
@@ -374,22 +372,48 @@
     return t-leapStart
   }
 
-  function splash(ctx, x, y, size, age) {
-    if (age < 0 || age > 1.1) return
+  function splash(ctx, x, y, size, age, landing = false) {
+    if (age < 0 || age > 1.4) return
     ctx.save()
     ctx.translate(x,y)
     ctx.scale(size,size)
-    ctx.globalAlpha = .26*(1-age/1.1)
-    ctx.strokeStyle = ctx.fillStyle = '#ffead3'
-    ctx.lineWidth = .018
-    ctx.beginPath()
-    ctx.ellipse(0,0,.09+.58*age,.012+.055*age,0,0,Math.PI*2)
-    ctx.stroke()
-    for (let i=0; i<11; i++) {
-      const dy = age*(2.9*age - .85 - .65*Math.sin(i*2.7)**2)
-      if (dy > 0) continue
+    ctx.strokeStyle = ctx.fillStyle = '#ffbc95'
+    ctx.lineWidth = .033
+    const strength = landing ? .62 : .38
+    for (const delay of [0, .18]) {
+      const t = age-delay
+      if (t < 0 || t > 1.2) continue
+      ctx.globalAlpha = strength*.7*(1-t/1.2)
       ctx.beginPath()
-      ctx.arc((i-5)*(.012+.16*age),dy,.01+.006*(i%3),0,Math.PI*2)
+      const radius = .08+.56*t
+      ctx.ellipse(0,0,radius,.014+.06*t,0,.14,2.8)
+      ctx.moveTo(-radius,0)
+      ctx.ellipse(0,0,radius,.014+.06*t,0,Math.PI,5.94)
+      ctx.stroke()
+    }
+    // A low crest covers the waterline until the tail slips through.
+    const foam = Math.sin(Math.PI*Math.min(1,age/.58))
+    ctx.fillStyle = '#ffd1b3'
+    for (let i=0; i<7; i++) {
+      ctx.globalAlpha = strength*foam*(.52+.3*Math.cos(i*4))
+      ctx.beginPath()
+      ctx.ellipse((i-3)*.067, .028*Math.sin(i*4+age*9), .104, .012+.016*foam, 0,0,Math.PI*2)
+      ctx.fill()
+    }
+    ctx.shadowColor = 'rgba(235,131,47,.42)'
+    ctx.shadowBlur = .09*ctx.getTransform().a
+    // Stagger the spray as the body passes through the surface.
+    for (let i=0; i<(landing ? 17 : 10); i++) {
+      const t = age - (i%5)*.045
+      if (t < 0) continue
+      const vx = (i%2 ? 1 : -1)*(.2+.68*Math.sin(i*4.1)**2)
+      const speed = (landing ? 2.35 : 1.65)*(.64+.36*Math.cos(i*2.7)**2)
+      const dy = t*(3.5*t-speed)
+      if (dy > 0) continue
+      ctx.globalAlpha = strength*(1-t)
+      ctx.beginPath()
+      ctx.ellipse(vx*t,dy,.017,.024+.021*Math.abs(7*t-speed),
+        Math.atan2(-vx,7*t-speed),0,Math.PI*2)
       ctx.fill()
     }
     ctx.restore()
@@ -398,11 +422,26 @@
   function leap(ctx, x, y, length, age, duration, sky) {
     if (age < 0) return
     const u = age/duration
-    const run = length*2.35, rise = length*.54
+    const run = length*2.35, rise = length*.98
     if (u < 1.48) {
       ctx.save()
       ctx.beginPath()
-      ctx.rect(0,0,width,y)
+      // Break the reflection into short horizontal streaks on the near waves.
+      const p = clamp(u-.19)
+      const lift = 4*p*(1-p)
+      for (let i=0; i<5; i++) {
+        const wobble = Math.sin(i*4.3+age*9)
+        ctx.globalAlpha = .22*lift*(1-i/6)
+        ctx.fillStyle = i%2 ? '#f6bcac' : '#241e42'
+        ctx.fillRect(x+run*p+length*(.1*wobble-.32),
+          y+length*(.05+.26*lift+i*.07), length*(.58+.18*wobble), .85)
+      }
+      ctx.moveTo(x-length,y-length*2)
+      ctx.lineTo(x+run+length,y-length*2)
+      for (let i=40; i>=0; i--) {
+        ctx.lineTo(x-length+(run+2*length)*i/40, y+length*.034*Math.sin(i*1.7+age*8))
+      }
+      ctx.closePath()
       ctx.clip()
       // Each point along the spine follows the head through the same arc.
       // The tail clears the water last and flexes on re-entry.
@@ -414,31 +453,45 @@
                 y - 4*rise*p*(1-p) + length*(offset*Math.cos(angle)+flex)]
       }
       const curve = (a,b,c,d,e,f) => ctx.bezierCurveTo(...point(a,b),...point(c,d),...point(e,f))
-      const skin = ctx.createLinearGradient(0,y-rise-length*.1,0,y)
-      skin.addColorStop(0,sky > .5 ? '#122236' : '#314155')
-      skin.addColorStop(1,'#172b41')
-      ctx.globalAlpha = .52
+      // Rotate the shading with the torso so the pale underside follows the dive.
+      const skin = ctx.createLinearGradient(...point(.32,-.13), ...point(.32,.105))
+      skin.addColorStop(0, sky > .5 ? '#526778' : '#688393')
+      skin.addColorStop(.34, '#344f63')
+      skin.addColorStop(.62, '#79939e')
+      skin.addColorStop(.84, '#c8c2c6')
+      skin.addColorStop(1, '#f1d8c9')
+      ctx.globalAlpha = .65 + .07*lift
       ctx.fillStyle = skin
       ctx.beginPath()
       ctx.moveTo(...point(0,0))
       curve(.015,-.025,.06,-.015,.087,-.033)
-      curve(.13,-.105,.23,-.104,.35,-.085)
-      curve(.39,-.105,.43,-.18,.51,-.17)
-      curve(.46,-.12,.47,-.08,.5,-.065)
-      curve(.68,-.046,.77,-.018,.86,-.016)
+      curve(.13,-.14,.23,-.142,.35,-.116)
+      curve(.39,-.132,.43,-.203,.51,-.19)
+      curve(.46,-.14,.47,-.105,.5,-.09)
+      curve(.68,-.061,.77,-.018,.86,-.016)
       curve(.91,-.055,.94,-.103,1,-.092)
       curve(.96,-.045,.94,.006,.99,.075)
       curve(.94,.07,.89,.037,.855,.016)
-      curve(.62,.03,.53,.068,.36,.075)
-      curve(.39,.11,.43,.14,.46,.16)
-      curve(.38,.16,.32,.12,.27,.076)
-      curve(.15,.072,.025,.045,0,0)
+      curve(.62,.045,.53,.094,.36,.105)
+      curve(.39,.13,.43,.16,.46,.18)
+      curve(.38,.18,.32,.15,.27,.106)
+      curve(.15,.102,.025,.055,0,0)
       ctx.closePath()
+      ctx.fill()
+      // A diffuse glint stays inside the silhouette and fades as the back turns away.
+      const [gx, gy] = point(.27,-.135)
+      const facing = smooth((u-.12)/.74)
+      const sheen = ctx.createRadialGradient(gx,gy,0,gx,gy,length*.19)
+      sheen.addColorStop(0, '#f5ae52')
+      sheen.addColorStop(.48, 'rgba(230,126,47,.56)')
+      sheen.addColorStop(1, 'rgba(230,126,47,0)')
+      ctx.globalAlpha = (.12+.38*facing)*(1-sky)
+      ctx.fillStyle = sheen
       ctx.fill()
       ctx.restore()
     }
     splash(ctx,x,y,length,age)
-    splash(ctx,x+run,y,length,age-duration)
+    splash(ctx,x+run,y,length,age-duration,true)
   }
 
   function paint(time) {
@@ -500,12 +553,13 @@
       ctx.stroke()
     }
     ctx.globalAlpha = 1
-    const duskElapsed = transition && transition.to === 18.9 && transition.from >= 16.5
-      ? (time-transition.start)/1000 : -1
-    const age = reduced.matches ? null : dolphinPair(t, displayedHour, duskElapsed)
+    const age = reduced.matches ? null : dolphinPair(t, root.dataset.scene)
     if (age !== null) {
-      const size = Math.min(width*.032, height*.044, 32)
-      const x = width*.48, y = height*.904
+      const size = Math.min(width*.021, height*.029, 21)
+      // Anchor in the visible foreground, below the ferry and its wake.
+      // The artwork extends past the left edge on portrait screens.
+      const x = root.clientWidth*.13 - canvas.parentElement.offsetLeft
+      const y = height*.955
       leap(ctx, x, y, size, age, 1.04, sky)
       leap(ctx, x-size*1.18, y+size*.17, size*.9, age-.14, 1, sky)
     }
