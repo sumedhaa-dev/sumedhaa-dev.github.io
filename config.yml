@@ -15,3 +15,10 @@ pygmentsUseClasses: true
 
 minify:
   disableXML: true
+
+# Finder metadata can otherwise be copied from static/ into the Pages artifact.
+module:
+  mounts:
+    - source: static
+      target: static
+      excludeFiles: ['.DS_Store', '**/.DS_Store', '**/._*', '._*']

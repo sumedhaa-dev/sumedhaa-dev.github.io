@@ -2,3 +2,26 @@ public/
 resources/_gen/
 .hugo_build.lock
 .DS_Store
+
+# Private originals and local exports. Import only reviewed WebP images.
+/images/
+/private/
+/originals/
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[gG][iI][fF]
+*.[hH][eE][iI][cCfF]
+*.[tT][iI][fF]*
+*.[dD][nN][gG]
+*.[rR][aA][wW]
+*.[aA][vV][iI][fF]
+*.[wW][eE][bB][pP]
+!/assets/images/*/*.webp
+*.xmp
+*.aae
+*.mov
+*.mp4
+.env
+.env.*
+__pycache__/
