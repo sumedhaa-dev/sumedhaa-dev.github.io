@@ -5,6 +5,8 @@ main:
     url: /resume/
   - label: Writing
     url: /blog/
+  - label: Dance
+    url: /dance/
   - label: Travel
     url: /travel/
   - label: Newsletter

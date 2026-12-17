@@ -4,6 +4,12 @@
 <div class="portfolio-shell home-simple">
   {{ partial "side-bloom.html" "left" }}
   {{ partial "side-bloom.html" "right" }}
+  <span class="home-falling-leaf" aria-hidden="true">
+    <svg viewBox="0 0 18 26" focusable="false">
+      <path class="home-falling-leaf-shape" d="M9 1C17 5 19 15 9 25 1 19-2 9 9 1Z"/>
+      <path class="home-falling-leaf-vein" d="M9 23C8 15 8 9 9 3"/>
+    </svg>
+  </span>
   <section class="hero">
     <p class="eyebrow">{{ $home.hero.eyebrow }}</p>
     <h1>{{ $profile.name }}</h1>
@@ -52,7 +58,7 @@
       <article class="home-life-note">
         <h2>Dance</h2>
         <p>{{ $home.beyond_work.dance }}</p>
-        {{ with $home.beyond_work.dance_instagram }}<p class="home-life-social-link"><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }} <span aria-hidden="true">↗</span></a></p>{{ end }}
+        <p class="home-life-social-link"><a href="{{ "dance/" | relURL }}">Explore my dance practice →</a></p>
       </article>
     </div>
   </section>
@@ -80,4 +86,48 @@
   </section>
   {{ partial "page-neighbors.html" . }}
 </div>
+<script>
+  (() => {
+    const home = document.querySelector('.home-simple');
+    const source = home?.querySelector('.side-bloom-right .side-bloom-fall-source');
+    const destination = home?.querySelector('#story .eyebrow');
+    const leaf = home?.querySelector('.home-falling-leaf');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!home || !source || !destination || !leaf || reducedMotion.matches || innerWidth <= 640) return;
+
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const update = () => {
+      const sourceBox = source.getBoundingClientRect();
+      const targetBox = destination.getBoundingClientRect();
+      const homeBox = home.getBoundingClientRect();
+      const startPageY = sourceBox.top + scrollY + sourceBox.height / 2;
+      const endPageY = targetBox.top + scrollY + targetBox.height / 2;
+      const startScroll = startPageY - innerHeight * .28;
+      const endScroll = Math.max(startScroll + 1, endPageY - innerHeight * .45);
+      const progress = clamp((scrollY - startScroll) / (endScroll - startScroll), 0, 1);
+      const whirl = progress * Math.PI * 5;
+      const whirlRadius = 38 * (1 - progress);
+      const whirlX = Math.sin(whirl) * whirlRadius;
+      const whirlY = (1 - Math.cos(whirl)) * whirlRadius * .42;
+      const startX = sourceBox.left + sourceBox.width / 2 - homeBox.left;
+      const endX = targetBox.right + 18 - homeBox.left;
+      const startY = sourceBox.top + sourceBox.height / 2 - homeBox.top;
+      const endY = targetBox.top + targetBox.height / 2 - homeBox.top;
+      leaf.style.left = `${startX + (endX - startX) * progress + whirlX}px`;
+      leaf.style.top = `${startY + (endY - startY) * progress + whirlY}px`;
+      leaf.style.setProperty('--fall-rotation', `${progress * 900 + Math.sin(whirl) * 18}deg`);
+      leaf.style.opacity = String(clamp(progress * 5, 0, .96));
+    };
+    let queued = false;
+    const scheduleUpdate = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { update(); queued = false; });
+    };
+    addEventListener('scroll', scheduleUpdate, { passive:true });
+    addEventListener('resize', scheduleUpdate, { passive:true });
+    update();
+  })();
+</script>
+{{ partial "parallax.html" . }}
 {{ end }}

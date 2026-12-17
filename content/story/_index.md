@@ -19,7 +19,7 @@ The technology keeps changing, which is probably part of what keeps me here. The
 
 Work is a big part of my life, but it has never been the whole of it.
 
-Dance has been with me since I was young. I learnt Bharatanatyam for years, left it for a while, and eventually came back to it. Coming back has been different. I notice things now that I probably didn't have the patience to notice then: the precision of a rhythm, the restraint behind an expression, the grace that comes only after doing something many, many times.
+Dance has been with me since I was young. I learnt [Bharatanatyam](../dance/) for years, left it for a while, and eventually came back to it. Coming back has been different. I notice things now that I probably didn't have the patience to notice then: the precision of a rhythm, the restraint behind an expression, the grace that comes only after doing something many, many times.
 
 I love travelling for much the same reason I love learning anything new. There is something wonderful about being somewhere you don't quite understand yet. I like wandering through unfamiliar places, noticing how people eat, pray, work, celebrate and live, and slowly putting the pieces together.
 

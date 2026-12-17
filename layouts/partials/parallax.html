@@ -1,0 +1,3 @@
+{{ range slice "vendor/gsap.min.js" "vendor/ScrollTrigger.min.js" "parallax.js" }}
+<script defer src="{{ printf "js/%s" . | relURL }}"></script>
+{{ end }}

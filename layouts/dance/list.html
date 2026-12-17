@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="portfolio-shell dance-page">
+  <section class="dance-intro">
+    <div class="dance-copy">
+      <p class="eyebrow">Dance</p>
+      <h1>{{ .Title }}</h1>
+      {{ .Content }}
+      <div class="dance-links">
+        <a class="pill-link" href="{{ .Site.Data.home.beyond_work.dance_instagram.url }}">Watch on Instagram ↗</a>
+        <a class="text-link" href="mailto:{{ .Site.Data.profile.email }}?subject=Dance%20enquiry">Discuss a collaboration →</a>
+      </div>
+    </div>
+    {{ $portrait := (resources.Get "images/dance/sumedhaa-bharatanatyam.webp") | fingerprint }}
+    <img class="dance-portrait" src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="Sumedhaa in a red and green Bharatanatyam costume, one arm arched above her head">
+  </section>
+  {{ partial "page-neighbors.html" . }}
+</article>
+{{ partial "parallax.html" . }}
+{{ end }}
