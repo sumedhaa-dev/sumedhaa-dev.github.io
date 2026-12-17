@@ -6,7 +6,6 @@
     for (const [selector, distance] of [
       ['.side-bloom-left', 90],
       ['.side-bloom-right', 48],
-      ['.dance-portrait', 42],
     ]) {
       const layer = document.querySelector(selector);
       if (!layer) continue;
@@ -14,7 +13,7 @@
         '--scroll-offset': distance + 'px',
         ease: 'none',
         scrollTrigger: {
-          trigger: document.querySelector('.hero, .dance-intro'),
+          trigger: document.querySelector('.hero'),
           start: 'top top',
           end: 'bottom top',
           scrub: true,

@@ -2,4 +2,4 @@
 title: Bharatanatyam
 description: A glimpse of Sumedhaa’s Bharatanatyam practice and performances.
 ---
-I came back to Bharatanatyam after years away. Now I find myself drawn to the smallest details — a glance, a pause, the moment a gesture becomes a story.
+I came back to Bharatanatyam after years away. What draws me in now is how a glance or a pause can change the story I’m telling.
