@@ -379,7 +379,7 @@
     ctx.save()
     ctx.translate(x,y)
     ctx.scale(size,size)
-    ctx.globalAlpha = .68*(1-age/1.1)
+    ctx.globalAlpha = .26*(1-age/1.1)
     ctx.strokeStyle = ctx.fillStyle = '#ffead3'
     ctx.lineWidth = .018
     ctx.beginPath()
@@ -398,7 +398,7 @@
   function leap(ctx, x, y, length, age, duration, sky) {
     if (age < 0) return
     const u = age/duration
-    const run = length*2.35, rise = length*.83
+    const run = length*2.35, rise = length*.54
     if (u < 1.48) {
       ctx.save()
       ctx.beginPath()
@@ -417,6 +417,7 @@
       const skin = ctx.createLinearGradient(0,y-rise-length*.1,0,y)
       skin.addColorStop(0,sky > .5 ? '#122236' : '#314155')
       skin.addColorStop(1,'#172b41')
+      ctx.globalAlpha = .52
       ctx.fillStyle = skin
       ctx.beginPath()
       ctx.moveTo(...point(0,0))
@@ -503,9 +504,10 @@
       ? (time-transition.start)/1000 : -1
     const age = reduced.matches ? null : dolphinPair(t, displayedHour, duskElapsed)
     if (age !== null) {
-      const size = Math.min(width*.043, height*.07, 54)
-      leap(ctx, width*.51, height*.899, size, age, 1.12, sky)
-      leap(ctx, width*.435, height*.927, size*.83, age-.52, .98, sky)
+      const size = Math.min(width*.032, height*.044, 32)
+      const x = width*.48, y = height*.904
+      leap(ctx, x, y, size, age, 1.04, sky)
+      leap(ctx, x-size*1.18, y+size*.17, size*.9, age-.14, 1, sky)
     }
     drawFerry(ctx, t, sky)
   }
