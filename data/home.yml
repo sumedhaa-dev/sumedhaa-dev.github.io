@@ -1,11 +1,10 @@
 hero:
-  eyebrow: A Prelude
+  eyebrow: Senior Software Engineer at FactSet
   introduction: I build data and cloud systems that are dependable, thoughtful, and easy to live with. My work brings together software engineering, data, and cloud infrastructure.
-  resume_label: View my résumé
+  resume_label: View résumé
 story:
   eyebrow: The Story So Far
   copy: Somewhere between building systems, learning stories through movement, and finding beauty in the everyday, I'm making a life of my own.
-  link_label: A little more about me
 chapters:
   eyebrow: The Chapters
   title: Work so far

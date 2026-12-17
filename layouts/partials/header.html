@@ -1,3 +1,4 @@
+{{ if not .IsHome }}
 <header class="portfolio-header">
   <nav class="portfolio-nav" aria-label="Main navigation">
     <a class="wordmark" href="{{ "/" | relURL }}" aria-label="Home">{{ substr .Site.Data.profile.name 0 1 }}</a>
@@ -20,3 +21,4 @@
     if (useDarkTheme) document.body.classList.add('dark');
   })();
 </script>
+{{ end }}

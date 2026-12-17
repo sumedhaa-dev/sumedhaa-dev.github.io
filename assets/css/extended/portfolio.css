@@ -1749,8 +1749,8 @@ a:hover {
   margin:0;
 }
 
-.home-chapters .botanical-divider {
-  margin:26px auto;
+.home-role + .home-role {
+  margin-top:clamp(32px, 5vw, 54px);
 }
 
 .home-resume-link {
@@ -1824,10 +1824,6 @@ a:hover {
 
   .home-role>p:last-child {
     font-size:14px;
-  }
-
-  .home-chapters .botanical-divider {
-    margin:22px auto;
   }
 
   .home-life {
@@ -3051,10 +3047,8 @@ a:hover,.nav-links>a:hover {
   min-height:calc(100vh - 148px);
   min-height:calc(100svh - 148px);
 }
-.home-simple .hero + .botanical-divider { margin-top:22px; }
 @media(max-width:640px) {
   .home-simple .hero { min-height:calc(100vh - 120px); min-height:calc(100svh - 120px); }
-  .home-simple .hero + .botanical-divider { margin-top:18px; }
 }
 
 /* Keep ordinary words intact while allowing narrow layouts to shrink and wrap. */
@@ -4384,4 +4378,90 @@ body {
   }
   .dance-links { justify-content:center; margin-top:10px; gap:0 20px; }
   .dance-page .dance-links .text-link { font-size:14px; gap:4px; }
+}
+
+/* Kochi waterfront */
+.harbour {
+  --ink:#073442;
+  --link:#104453;
+  --sky:#8ed6de;
+  --gutter:5.4vw;
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  min-height:100svh;
+  padding:clamp(12px,2.5vh,32px) var(--gutter) 36svh;
+  overflow:hidden;
+  color:var(--ink);
+  background:var(--sky);
+  word-break:normal;
+}
+.harbour[data-scene=sunset] { --ink:#310e30; --link:#42122a; --sky:#bf8eb9; }
+.harbour[data-scene=night] { --ink:#fff6e4; --link:#ffda8e; --sky:#031431; }
+.harbour-art,.harbour-art img,.harbour-art canvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.harbour-art { z-index:-1; }
+.harbour[data-scene=night].harbour-dark-ink { --ink:#310e30; --link:#42122a; }
+.harbour:not(.harbour-dark-ink) { --ink:#fff6e4; --link:#ffda8e; }
+.harbour-sunset,.harbour-night { opacity:0; }
+html:has(.harbour) { overflow-y:auto; }
+.harbour-art .harbour-ferry { display:none; }
+.harbour-header,.harbour-header nav,.harbour-links { display:flex; align-items:center; }
+.harbour-header { gap:clamp(15px,3vw,52px); }
+.harbour-header nav { gap:clamp(15px,2.7vw,48px); font:400 clamp(15px,1.34vw,23px) 'Outfit',sans-serif; }
+.harbour a,.harbour a:hover { color:inherit; text-decoration:none; }
+.harbour-header a:hover { text-decoration:underline; text-underline-offset:5px; }
+.harbour-header .wordmark { margin-right:auto; font-size:clamp(32px,3vw,52px); }
+.harbour-cycle { cursor:pointer; color:inherit; width:44px; height:44px; padding:9px; }
+.harbour-cycle svg { display:block; }
+.harbour-cycle:hover { background:#ffffff29; border-radius:50%; }
+.harbour :focus-visible { outline-color:currentColor; }
+.harbour:not([data-scene=night]) .moon-symbol,
+.harbour[data-scene=night] .sun-symbol,
+.harbour[data-scene=sunrise] .dusk-arrow,
+.harbour[data-scene=sunset] .dawn-arrow { display:none; }
+.harbour-copy { margin-top:clamp(44px,9svh,125px); }
+.harbour-role { font:500 italic clamp(12px,1.13vw,20px)/1.5 'Outfit',sans-serif; letter-spacing:.17em; text-transform:uppercase; }
+.harbour h1 {
+  color:inherit;
+  font:500 min(9.5vw,14svh)/1.04 'Cormorant Garamond',serif;
+  letter-spacing:-.045em;
+  margin:1.5svh 0 2.5svh -.03em;
+}
+.harbour-intro { max-width:min(50ch,54vw); word-break:normal; overflow-wrap:normal; hyphens:none; text-wrap:balance; font:400 min(1.7vw,2.8svh)/1.52 'Outfit',sans-serif; }
+.harbour-links { gap:2em; margin-top:4svh; color:var(--link); font:400 clamp(16px,1.45vw,24px) 'Outfit',sans-serif; }
+.harbour-links a { padding:5px 0; border-bottom:1px solid currentColor; }
+.harbour-links a:hover { border-bottom-width:2px; padding-bottom:4px; }
+.harbour-links a:first-child { font-style:italic; }
+.story-socials { flex-wrap:wrap; color:var(--primary); }
+@media(max-aspect-ratio: 6/5) {
+  .harbour-art { top:auto; height:76%; mask-image:linear-gradient(transparent,black 32%); }
+  .harbour-intro { font-size:clamp(17px,2.5vw,26px); }
+  .harbour h1 { font-size:12vw; }
+}
+@media(max-width:760px) {
+  .harbour { padding-top:10px; }
+  .harbour-header { flex-wrap:wrap; gap:4px; }
+  .harbour-header nav { order:3; width:100%; justify-content:space-between; gap:6px; font-size:clamp(12px,3.35vw,16px); }
+  .harbour-header nav a:last-child { position:absolute; top:24px; right:calc(var(--gutter) + 58px); }
+  .harbour-copy { margin-top:8svh; }
+  .harbour h1 { font-size:17vw; }
+  .harbour-role { font-size:clamp(10px,2.55vw,14px); letter-spacing:.12em; }
+  .harbour-intro { font-size:clamp(16px,4.2vw,22px); max-width:29em; }
+  .harbour-links { margin-top:2.5svh; gap:1.5em; }
+}
+@media(max-aspect-ratio: 3/4) {
+  .harbour-art { height:61%; width:145%; left:-39%; }
+  .harbour { padding-bottom:43svh; }
+}
+@media(max-height:540px) and (orientation:landscape) {
+  .harbour-copy { margin-top:20px; }
+  .harbour h1 { font-size:14svh; }
+  .harbour-intro { font-size:16px; }
+  .harbour { padding-bottom:40svh; }
 }

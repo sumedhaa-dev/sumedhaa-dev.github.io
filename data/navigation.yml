@@ -10,4 +10,4 @@ main:
   - label: Travel
     url: /travel/
   - label: Newsletter
-    url: /#newsletter
+    url: /story/#newsletter

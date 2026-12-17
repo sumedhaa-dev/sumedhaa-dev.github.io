@@ -10,6 +10,11 @@
 
   <div class="about-story story-editorial-content">{{ .Content }}</div>
 
+  {{ partial "story-sections.html" . }}
+  <div class="social-links story-socials">
+    {{ range .Site.Data.profile.socials }}<a href="{{ .url }}" rel="noopener noreferrer" target="_blank">{{ .label }}</a>{{ end }}
+    <a href="mailto:{{ .Site.Data.profile.email }}">Email</a>
+  </div>
   {{ partial "page-neighbors.html" . }}
 </article>
 <script>
