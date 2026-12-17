@@ -1,7 +1,7 @@
 (() => {
-  const legacy = ['#story', '#chapters', '#life', '#writing', '#newsletter']
+  const legacy = ['#story', '#chapters', '#life', '#newsletter']
   if (legacy.includes(location.hash)) {
-    location.replace('story/' + location.hash)
+    location.replace('story/' + (location.hash === '#life' ? '#a-life-outside-the-screen' : location.hash))
     return
   }
   const root = document.querySelector('.harbour')

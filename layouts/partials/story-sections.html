@@ -17,26 +17,6 @@
     <p class="home-resume-link"><a class="text-link" href="{{ "resume/" | relURL }}">{{ $home.chapters.resume_label }} <span aria-hidden="true">→</span></a></p>
   </section>
 
-  <section class="home-note home-life" id="life">
-    <p class="eyebrow">{{ $home.beyond_work.eyebrow }}</p>
-    <div class="home-life-grid">
-      <article class="home-life-note">
-        <h2>Dance</h2>
-        <p>{{ $home.beyond_work.dance }}</p>
-        <p class="home-life-social-link"><a href="{{ "dance/" | relURL }}">Explore my dance practice →</a></p>
-      </article>
-    </div>
-  </section>
-
-  <section class="writing-section home-writing" id="writing">
-    <header class="section-heading"><p class="eyebrow">{{ $home.writing.eyebrow }}</p><h2>{{ $home.writing.title }}</h2></header>
-    <div class="writing-grid">
-      {{ range $home.writing.cards }}
-      <a class="writing-card" href="{{ .url | relURL }}"><p class="chapter-meta">{{ .category }}</p><h3>{{ .title }}</h3><p>{{ .summary }}</p><span class="text-link">{{ .link_label }} →</span></a>
-      {{ end }}
-    </div>
-  </section>
-
   <section class="newsletter-section home-newsletter" id="newsletter">
     {{ partial "leafy-branch.html" "newsletter-left" }}
     {{ partial "leafy-branch.html" "newsletter-right" }}
