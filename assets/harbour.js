@@ -131,7 +131,7 @@
       const startHour = twilight(from) === 1 ? (hour < 12 ? 5.1 : 18.9) : from
       const endHour = twilight(hour) === 1 ? (startHour < 12 ? 5.1 : 18.9) : hour
       transition = { start: performance.now(), from: startHour, to: endHour,
-        duration: Math.abs(endHour-startHour) > 5 ? 5000 : 4200 }
+        duration: Math.abs(endHour-startHour) > 5 ? 2200 : 1800 }
     }
 
     const next = scenes[(scenes.indexOf(scene) + 1) % scenes.length]
@@ -233,18 +233,19 @@
 
   // Cover isolated bright points in the painted sky with nearby sky colour.
   // Sample opposite sides so a continuous cloud edge stays intact.
-  let skyCover
-  function drawStars(ctx, sky) {
+  // Repair the night layer before fading it, so patches never darken the dawn.
+  let nightLayer
+  function drawNightSky(ctx, sky) {
     if (!sky || !night.naturalWidth) return
-    if (!skyCover) {
+    if (!nightLayer) {
       const w = night.naturalWidth, h = Math.floor(night.naturalHeight*.41)
-      skyCover = document.createElement('canvas')
-      skyCover.width = w
-      skyCover.height = h
-      const c = skyCover.getContext('2d')
+      nightLayer = document.createElement('canvas')
+      nightLayer.width = w
+      nightLayer.height = night.naturalHeight
+      const c = nightLayer.getContext('2d')
       c.drawImage(night,0,0)
       const src = c.getImageData(0,0,w,h).data
-      const cover = c.createImageData(w,h)
+      const cover = c.getImageData(0,0,w,h)
       for (let y=4; y<h-4; y++) {
         for (let x=4; x<w-4; x++) {
           const i = 4*(y*w+x)
@@ -267,7 +268,7 @@
     }
     ctx.save()
     ctx.globalAlpha = sky
-    ctx.drawImage(skyCover,0,0,width,height*skyCover.height/night.naturalHeight)
+    ctx.drawImage(nightLayer,0,0,width,height)
     const unit = Math.min(width*.095,height*.14)
     function constellation(x,y,stars) {
       for (const [dx,dy,brightness] of stars) {
@@ -419,7 +420,7 @@
   }
 
   // Use the painting's existing highlights as a map of the water surface.
-  // Only light changes. No displacement of the shoreline or docked boat.
+  // Keep the shoreline and docked boat outside the moving water.
   const water = document.createElement('canvas')
   const waterCtx = water.getContext('2d', {willReadFrequently:true})
   const cols = water.width = 512
@@ -428,12 +429,17 @@
   const highlights = new WeakMap()
   const morning = root.querySelector('.harbour-sunrise')
 
+  // Sample the original night colours so each reflection keeps its own hue.
+  let nightWater
+  const rippleFrame = waterCtx.createImageData(cols, rows)
+
   function highlightMap(image) {
     if (highlights.has(image)) return highlights.get(image)
     if (!image.naturalWidth) return null
     const w = image.naturalWidth, h = image.naturalHeight
     waterCtx.drawImage(image, 0, h*.747, w, h*.253, 0, 0, cols, rows)
     const rgba = waterCtx.getImageData(0,0,cols,rows).data
+    if (image === night) nightWater = rgba
     const luma = new Float32Array(cols*rows)
     const map = new Float32Array(luma.length)
     for (let i=0; i<luma.length; i++) {
@@ -462,6 +468,7 @@
       const spread = .014 + depth*.026
       const fade = smooth(depth*22) * (1-.75*depth)
       const nearPier = smooth((depth-.245)*15)
+      const motion = smooth((sky-.35)/.65)*smooth((depth-.055)*8)
       const swell = distance*23 - t*1.12
       const cross = distance*37 - t*1.51
       for (let col=0; col<cols; col++) {
@@ -472,6 +479,23 @@
         const crest = day + (c[i]-day)*sky
         const slope = .55*Math.sin(swell+u*14) + .3*Math.sin(cross-u*31)
           + .15*Math.sin(swell*1.82+u*56)
+        // Refract the painted wavelets, fading in below the hull and pilings.
+        if (sky > .35) {
+          const edge = 1-smooth((u-.69)*50)*(1-nearPier)
+          const drift = Math.sin(cross*1.43+u*43+t*.64)
+          const sx = Math.max(0,Math.min(cols-1.01,col+(slope+.38*drift)*(.55+depth*1.8)))
+          const sy = Math.max(0,Math.min(rows-1.01,row+slope*(.65+depth*1.25)))
+          const left = Math.floor(sx), top = Math.floor(sy)
+          const fx = sx-left, fy = sy-top
+          const base = 4*(top*cols+left)
+          for (let channel=0; channel<3; channel++) {
+            const j = base+channel, k = j+4*cols
+            const upper = nightWater[j]*(1-fx)+nightWater[j+4]*fx
+            const lower = nightWater[k]*(1-fx)+nightWater[k+4]*fx
+            rippleFrame.data[i*4+channel] = upper+(lower-upper)*fy
+          }
+          rippleFrame.data[i*4+3] = 165*motion*edge
+        }
         const glint = crest * (.76 + .24*slope)
         const dx = (u-sun)/spread, mx = (u-moon)/spread
         const gold = sunlight*(.36+.64*warmth)/(1+dx*dx)
@@ -486,22 +510,26 @@
         data[p+3] = 255*shore*Math.abs(shade)
       }
     }
+    if (sky > .35) {
+      waterCtx.putImageData(rippleFrame,0,0)
+      ctx.drawImage(water,0,height*.747,width,height*.253)
+    }
     waterCtx.putImageData(pixels,0,0)
     ctx.drawImage(water,0,height*.747,width,height*.253)
   }
 
-  // Start the pair as sunset is selected or begins on the local clock.
+  // Start the independent jump timer once the sunset transition settles.
   let nextLeap = 0, leapStart = null, lastLeap = -Infinity
   function dolphinPair(t, scene) {
-    if (scene !== 'sunset') {
+    if (transition || scene !== 'sunset') {
       nextLeap = 0
       leapStart = null
       return null
     }
-    if (!nextLeap) nextLeap = t + .45
+    if (!nextLeap) nextLeap = t + 2 + Math.random()
     if (t >= nextLeap) {
       leapStart = lastLeap = t
-      nextLeap = t + 95 + Math.random()*45
+      nextLeap = t + 45 + Math.random()*45
     }
     if (leapStart === null || t-leapStart > 3.2) return null
     return t-leapStart
@@ -645,8 +673,7 @@
     sunset.style.opacity = warmth
     // Keep text legible while the button is transitioning to the next scene.
     root.classList.toggle('harbour-dark-ink', sky < .45)
-    night.style.opacity = sky
-    drawStars(ctx, sky)
+    drawNightSky(ctx, sky)
     drawLights(ctx, sky)
     const day = clamp((displayedHour - 5.8)/12.4)
     const altitude = Math.sin(Math.PI * day)

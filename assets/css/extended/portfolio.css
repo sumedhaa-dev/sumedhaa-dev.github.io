@@ -4426,7 +4426,6 @@ html:has(.harbour) { overflow-y:auto; }
 .harbour[data-scene=sunrise] .dusk-arrow,
 .harbour[data-scene=sunset] .dawn-arrow { display:none; }
 .harbour-copy { margin-top:clamp(44px,9svh,125px); }
-.harbour-role { font:500 italic clamp(12px,1.13vw,20px)/1.5 'Outfit',sans-serif; letter-spacing:.17em; text-transform:uppercase; }
 .harbour h1 {
   color:inherit;
   font:500 min(9.5vw,14svh)/1.04 'Cormorant Garamond',serif;
@@ -4451,7 +4450,6 @@ html:has(.harbour) { overflow-y:auto; }
   .harbour-header nav a:last-child { position:absolute; top:24px; right:calc(var(--gutter) + 58px); }
   .harbour-copy { margin-top:8svh; }
   .harbour h1 { font-size:17vw; }
-  .harbour-role { font-size:clamp(10px,2.55vw,14px); letter-spacing:.12em; }
   .harbour-intro { font-size:clamp(16px,4.2vw,22px); max-width:29em; }
   .harbour-links { margin-top:2.5svh; gap:1.5em; }
 }
