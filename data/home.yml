@@ -1,6 +1,6 @@
 hero:
-  introduction: I build data and cloud systems that are dependable, thoughtful, and easy to live with. My work brings together software engineering, data, and cloud infrastructure.
-  resume_label: View résumé
+  introduction: I build reliable systems at the intersection of data, cloud infrastructure and AI. I'm currently exploring how intelligent systems can be made more trustworthy.
+  resume_label: Explore my work
 story:
   eyebrow: The Story So Far
   copy: Somewhere between building systems, learning stories through movement, and finding beauty in the everyday, I'm making a life of my own.
@@ -8,19 +8,24 @@ chapters:
   eyebrow: The Chapters
   title: Work so far
   roles:
-    - meta: JAN 2026 TO PRESENT · FACTSET
+    - year: 2026
+      meta: JAN 2026 TO PRESENT · FACTSET
       title: Senior Software Engineer
       summary: Today, I shape Data Navigator’s MCP server and agent workflows, helping financial professionals discover data, run queries, and surface insights.
-    - meta: APR 2023 TO JAN 2026 · FACTSET
+    - year: 2025
+      meta: APR 2023 TO JAN 2026 · FACTSET
       title: Software Engineer III
       summary: Built 30+ data feeds across banking, insurance, and oil & gas, while contributing to the curation of Standard Data Feeds. As part of the Public Cloud team, explored Crossplane-based infrastructure and helped deliver zero-downtime EKS upgrades.
-    - meta: APR 2022 TO APR 2023 · FACTSET
+    - year: 2022
+      meta: APR 2022 TO APR 2023 · FACTSET
       title: Software Engineer II
       summary: I redesigned seven Airflow pipelines and created an AWS PySpark rules engine; I also explored Snowflake as part of my data engineering work.
-    - meta: DEC 2020 TO APR 2022 · FACTSET
+    - year: 2021
+      meta: DEC 2020 TO APR 2022 · FACTSET
       title: Software Engineer I
       summary: I laid the groundwork for scalable feeds with 13 serverless AWS API endpoints, Elasticsearch caching, and integrations for three data providers.
-    - meta: SEP 2020 TO DEC 2020 · DEXLOCK
+    - year: 2020
+      meta: SEP 2020 TO DEC 2020 · DEXLOCK
       title: Software Engineer
       summary: At Dexlock, I contributed to a metro ticketing platform and a field-worker location app, working across Java APIs and responsive interfaces.
   resume_label: Full experience and credentials
@@ -30,23 +35,3 @@ beyond_work:
   dance_instagram:
     label: A little more of my dance life
     url: https://www.instagram.com/bnatstudio/
-writing:
-  eyebrow: Field Notes
-  title: Writing & travel
-  cards:
-    - category: ENGINEERING
-      title: Blog
-      summary: Notes on tools, systems, and things I’m learning.
-      link_label: Read the blog
-      url: blog/
-    - category: PLACES & JOURNEYS
-      title: Travel journal
-      summary: Stories and small discoveries from the road.
-      link_label: Explore the journal
-      url: travel/
-newsletter:
-  eyebrow: A Letter Now and Then
-  title: Between Things
-  copy: Notes on engineering, dance, travel, and the curious things in between.
-  url: https://sumedhaa.substack.com/
-  action_label: Subscribe

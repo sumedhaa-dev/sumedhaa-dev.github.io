@@ -1,7 +1,13 @@
 {{ define "main" }}
 {{ $hero := .Site.Data.home.hero }}
 {{ $profile := .Site.Data.profile }}
-<section class="harbour harbour-dark-ink" data-scene="sunrise" aria-labelledby="harbour-name">
+{{ $roles := .Site.Data.home.chapters.roles }}
+<div class="journey-scroll" id="welcome" style="--steps:{{ add 1 (len $roles) }}">
+  {{ range $i, $_ := $roles }}
+  <span class="journey-stop" id="chapter-{{ $i }}" style="--step:{{ add 1 $i }}">{{ if eq $i 0 }}<span id="chapters"></span>{{ end }}</span>
+  {{ end }}
+  <span class="journey-stop" id="story" style="--step:{{ add 1 (len $roles) }}"></span>
+<section class="harbour harbour-dark-ink" data-scene="sunrise" aria-label="{{ $profile.name }}">
   <div class="harbour-art" aria-hidden="true">
     {{ range slice "sunrise" "sunset" "night" "ferry" }}
       {{ $asset := resources.Get (printf "images/home/%s.webp" .) | fingerprint }}
@@ -15,22 +21,23 @@
     <nav aria-label="Main navigation">
       {{ range .Site.Data.navigation.main }}<a href="{{ .url | relURL }}">{{ .label }}</a>{{ end }}
     </nav>
-    <button class="harbour-cycle" type="button" aria-label="Change time of day" hidden>
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true">
-        <g class="sun-symbol"><path d="M2 18h20M5 21h14M6 18a6 6 0 0 1 12 0M2 12l2 1M22 12l-2 1M5 7l1.5 1.5M19 7l-1.5 1.5M12 2v7"/><path class="dawn-arrow" d="M9 5l3-3 3 3"/><path class="dusk-arrow" d="M9 6l3 3 3-3"/></g>
-        <path class="moon-symbol" d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/>
-      </svg>
-    </button>
+    {{ partial "scene-button.html" . }}
   </header>
   <div class="harbour-copy">
+    <div class="journey-panel is-current">
     <h1 id="harbour-name">{{ $profile.name }}</h1>
     <p class="harbour-intro">{{ $hero.introduction }}</p>
     <div class="harbour-links">
-      <a href="{{ "resume/" | relURL }}">{{ $hero.resume_label }} <span aria-hidden="true">↗</span></a>
+      <a href="#chapters">{{ $hero.resume_label }} <span aria-hidden="true">↓</span></a>
       <a href="mailto:{{ $profile.email }}">Get in touch</a>
     </div>
+    </div>
+    {{ partial "story-sections.html" . }}
   </div>
+  <a href="#chapters" class="journey-cue" aria-label="{{ .Site.Data.home.chapters.eyebrow }}">↓</a>
 </section>
+</div>
+{{ partial "journey-scripts.html" . }}
 {{ $script := resources.Get "harbour.js" | minify | fingerprint }}
 <script src="{{ $script.RelPermalink }}"></script>
 {{ end }}

@@ -11,8 +11,7 @@ A practical backlog for improving the site one task at a time. Work from the top
 - [ ] **P1 · Replace travel placeholders.** Write the actual story for each trip in `content/travel/`; remove “I’ll add…” copy before publishing. **Done when:** every published card leads to a finished story, or the unfinished entry remains a draft.
 - [ ] **P1 · Unpublish unfinished travel entries.** Set `draft: true` on posts that still contain placeholder copy until their stories are ready. **Done when:** the live journal no longer presents “I’ll add…” text as a finished post.
 - [ ] **P1 · Add useful dates and context to travel entries.** Add trip dates (or year/season if exact dates are private), destinations, and a concise summary to each post’s front matter. **Done when:** a visitor can tell when and where each story happened.
-- [ ] **P1 · Review blog posts.** Expand the Terraform and AWS certification notes into useful articles, or keep them as drafts until they are ready. **Done when:** each published post has a clear purpose, accurate guidance, and a final proofread.
-- [ ] **P1 · Check every visible link.** Review navigation, résumé, social accounts, email, Substack, blog cards, travel cards, and footer attribution. **Done when:** each link reaches the intended destination and external links behave consistently.
+- [ ] **P1 · Check every visible link.** Review navigation, résumé, social accounts, email, Substack, travel cards, and footer attribution. **Done when:** each link reaches the intended destination and external links behave consistently.
 
 ## 2. Show the work clearly
 
@@ -48,13 +47,13 @@ A practical backlog for improving the site one task at a time. Work from the top
 
 ## 5. Help visitors find and follow content
 
-- [ ] **P2 · Verify RSS feeds.** Confirm Hugo emits feeds for the blog and travel journal and add visible feed links if useful. **Done when:** a feed reader can subscribe and new posts appear in the expected feed.
-- [ ] **P2 · Add article dates and reading time.** Show metadata consistently on blog and travel posts. **Done when:** dates are accurate, optional dates do not render blank, and reading time is a useful estimate.
+- [ ] **P2 · Verify RSS feeds.** Confirm Hugo emits feeds for the travel journal and add visible feed links if useful. **Done when:** a feed reader can subscribe and new posts appear in the expected feed.
+- [ ] **P2 · Add article dates and reading time.** Show metadata consistently on travel posts. **Done when:** dates are accurate, optional dates do not render blank, and reading time is a useful estimate.
 - [ ] **P2 · Add a contents list for long articles.** Only show it when an article has enough headings to benefit. **Done when:** contents links work, are keyboard-accessible, and do not crowd short posts.
 - [ ] **P3 · Add related posts.** Suggest a small number of relevant articles at the end of a post. **Done when:** suggestions are genuinely related and never link to drafts.
-- [ ] **P3 · Add search.** Start with the blog and travel journal, then extend it if visitors need it. **Done when:** search results show readable titles and summaries and no draft or private content.
+- [ ] **P3 · Add search.** Start with the travel journal, then extend it if visitors need it. **Done when:** search results show readable titles and summaries and no draft or private content.
 - [ ] **P3 · Add social preview images.** Set a site-wide Open Graph image and allow important posts to specify their own. **Done when:** shared links have a clear image, title, and description.
-- [ ] **P3 · Add a custom not-found page.** Provide a useful way back to Home, Blog, and Travel. **Done when:** a made-up URL produces a branded 404 page with working links.
+- [ ] **P3 · Add a custom not-found page.** Provide a useful way back to Home and Travel. **Done when:** a made-up URL produces a branded 404 page with working links.
 
 ## 6. Accessibility, speed, and trust
 
@@ -75,7 +74,7 @@ A practical backlog for improving the site one task at a time. Work from the top
 - [ ] **P2 · Add automated checks to GitHub Actions.** Check Hugo build output and optionally verify internal links. **Done when:** a failed build or broken internal route prevents an unnoticed deployment.
 - [ ] **P2 · Review and consolidate CSS.** Remove obsolete selectors and repeated overrides, then group styles by component. **Done when:** each component has one clear source of truth and existing page layouts still match.
 - [ ] **P2 · Extract repeated template markup.** Use partials for repeated post cards, metadata, and shared decorative components where that improves readability. **Done when:** a visual change can be made once without duplicating markup.
-- [ ] **P2 · Make content front matter consistent.** Document fields for blog and travel posts in the archetypes. **Done when:** a new post starts with the right title, date, summary, category, image fields, and draft state.
+- [ ] **P2 · Make content front matter consistent.** Document fields for travel posts in the archetypes. **Done when:** a new post starts with the right title, date, summary, category, image fields, and draft state.
 - [ ] **P2 · Keep the README current.** Update it when paths, commands, deployment, or content workflows change. **Done when:** you can add a post and preview the site using only the README.
 - [ ] **P2 · Remove stale starter content and assets.** Check whether `data/quote.json`, `layouts/shortcodes/quotes.html`, and theme demo images are used before removing or replacing them. **Done when:** every retained file has a clear purpose and no old sample quote or theme image appears on the site.
 - [ ] **P3 · Add a short publishing checklist.** Include spelling, links, images/alt text, front matter, preview, and deployment status. **Done when:** publishing a post is repeatable and takes only a few minutes to review.
@@ -85,8 +84,7 @@ A practical backlog for improving the site one task at a time. Work from the top
 1. Verify current profile and experience details.
 2. Publish a stable résumé PDF and confirm access.
 3. Replace placeholder copy in one travel post you most want to share.
-4. Expand one technical blog post into a useful, finished article.
-5. Add one privacy-safe engineering case study.
+4. Add one privacy-safe engineering case study.
 
 ## Working rule
 

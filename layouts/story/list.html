@@ -10,7 +10,7 @@
 
   <div class="about-story story-editorial-content">{{ .Content }}</div>
 
-  {{ partial "story-sections.html" . }}
+  {{ partial "journey-scripts.html" . }}
   <div class="social-links story-socials">
     {{ range .Site.Data.profile.socials }}<a href="{{ .url }}" rel="noopener noreferrer" target="_blank">{{ .label }}</a>{{ end }}
     <a href="mailto:{{ .Site.Data.profile.email }}">Email</a>
@@ -19,6 +19,8 @@
 </article>
 <script>
   (() => {
+    if (['#story', '#chapters'].includes(location.hash)) location.replace('{{ "/" | relURL }}' + location.hash);
+    if (location.hash === '#newsletter') location.replace('{{ "newsletter/" | relURL }}');
     const story = document.querySelector('.story-editorial-content');
     if (!story) return;
     const labels = ['A curious beginning', 'Beyond the code', 'Becoming'];
@@ -61,21 +63,6 @@
       });
       beginning.append(journey);
 
-      const flowers = [...journey.querySelectorAll('.story-journey-flower')];
-      if (flowers.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        let index = 0;
-        const lightNext = () => {
-          if (index >= flowers.length) {
-            flowers.forEach(flower => flower.classList.remove('is-lit'));
-            index = 0;
-            setTimeout(lightNext, 700);
-            return;
-          }
-          flowers[index++].classList.add('is-lit');
-          setTimeout(lightNext, 900);
-        };
-        lightNext();
-      }
     }
 
     const life = story.querySelector('.story-chapter--3 .story-chapter-body');

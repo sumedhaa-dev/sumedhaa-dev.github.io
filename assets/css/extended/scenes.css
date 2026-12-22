@@ -1,0 +1,89 @@
+/* Carry the harbour sky into the reading pages, fading to paper below the opening. */
+body[data-scene] {
+  --sky-top:#f6f3e7;
+  --horizon:#fff5dd;
+  --theme:#fcf8f0;
+  --primary:#103f46;
+  --content:#314b4e;
+  --secondary:#486467;
+  --accent:#805719;
+  --entry:#fffdf7;
+  color-scheme:light;
+}
+body[data-scene=sunset] {
+  --sky-top:#f5d4c5;
+  --horizon:#ffdabb;
+  --theme:#fff2e9;
+  --primary:#421e39;
+  --content:#55374a;
+  --secondary:#744858;
+  --accent:#934321;
+  --entry:#fff8f3;
+}
+body[data-scene=night] {
+  --sky-top:#05162f;
+  --horizon:#183855;
+  --theme:#0d1e32;
+  --primary:#fff3da;
+  --content:#e3e6e8;
+  --secondary:#bbcad6;
+  --accent:#f5d8a4;
+  --entry:#152b43;
+  color-scheme:dark;
+}
+body#top[data-scene] {
+  --border:color-mix(in srgb,var(--primary) 22%,transparent);
+  --blossom-accent:var(--accent);
+  background:linear-gradient(var(--sky-top),var(--horizon) 54%,transparent) top center / 100% min(65vh,560px) no-repeat,var(--theme);
+  color:var(--content);
+  min-height:100vh;
+}
+body[data-scene] .portfolio-nav { align-items:center; gap:16px; }
+body[data-scene] .nav-links { margin-left:auto; }
+body[data-scene] .harbour-cycle { flex:none; color:var(--primary); border-radius:50%; }
+body[data-scene] .harbour-cycle:hover { background:var(--border); }
+body[data-scene] :is(.nav-links,.portfolio-footer,.footer-quote p,.page-intro,.resume-lead,.story-opening-lead,.story-chapter-body,.home-role p,.home-note p) { color:var(--content); }
+body[data-scene] :is(h1,h2,h3,.wordmark) { color:var(--primary)!important; }
+body[data-scene] :is(.eyebrow,.text-link,.chapter-meta,.story-number,.nav-links a:hover,.footer-quote a) { color:var(--accent); }
+body[data-scene] :is(.portfolio-footer,.writing-card,.page-neighbor-nav) { border-color:var(--border); }
+body[data-scene] .writing-card { background:var(--entry); }
+body[data-scene] .dance-page {
+  --dance-ink:var(--primary);
+  --dance-copy:var(--content);
+  --dance-accent:var(--accent);
+}
+body[data-scene] .page-neighbor-nav { --neighbor-accent:var(--accent); --neighbor-rule:var(--border); }
+body[data-scene] :focus-visible { outline-color:var(--accent); }
+@media(max-width:600px) {
+  body[data-scene] .portfolio-nav { gap:8px; }
+  body[data-scene] .nav-links { gap:8px 14px; justify-content:center; margin:auto; }
+  body[data-scene] .harbour-cycle { margin-right:-8px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  body[data-scene],body[data-scene] :is(.portfolio-nav,.main,.portfolio-footer,h1,h2,h3,.eyebrow,.nav-links) {
+    transition:background-color .45s ease,color .35s ease;
+  }
+}
+/* Between Things keeps its own paper and ink. */
+body#top[data-scene]:has(.letters) {
+  --primary:var(--pine);
+  --content:var(--pine);
+  background:var(--paper);
+  color:var(--pine);
+}
+body[data-scene=sunset]:has(.letters) { --paper:#f8e6d6; }
+body[data-scene=night]:has(.letters) { --paper:#192e29; --pine:#f4f0e6; }
+body[data-scene=night] .letters h1 img { filter:brightness(0) invert(95%) sepia(10%); }
+body[data-scene] .letters-feature { border-color:var(--border); }
+body[data-scene] .letters-footer { background:#253c33; color:#f4f0e6; }
+body[data-scene] .letters-footer a { color:inherit; }
+
+body[data-scene] .portfolio-shell :is(p,h1,h2,h3,li) {
+  word-break:normal;
+  overflow-wrap:break-word;
+}
+body[data-scene] .resume-lead { text-wrap:wrap; }
+@media print {
+  body#top[data-scene] { background:white; color:black; }
+}
+body[data-scene] .portfolio-shell .eyebrow { color:var(--accent); }

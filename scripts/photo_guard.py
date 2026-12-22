@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 LIMIT = 2 * 1024 * 1024
-PHOTO = re.compile(r'images/(dance|travel|story|home)/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-f0-9]{64})?\.webp')
+PHOTO = re.compile(r'images/(dance|travel|story|home|newsletter)/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-f0-9]{64})?\.webp')
 PRIVATE = {'.ds_store', 'thumbs.db', '.env', 'desktop.ini'}
 BLOCKED = set('jpg jpeg jpe jfif png apng gif heic heif avif tif tiff bmp dng raw cr2 cr3 arw nef raf orf rw2 psd xmp aae mov mp4 m4v mkv webm jxl zip tar gz 7z'.split())
 

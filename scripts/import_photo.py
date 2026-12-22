@@ -10,7 +10,7 @@ from photo_guard import check_webp
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('source', type=Path)
-parser.add_argument('section', choices=['dance', 'travel', 'home', 'story'])
+parser.add_argument('section', choices=['dance', 'travel', 'home', 'story', 'newsletter'])
 parser.add_argument('slug')
 args = parser.parse_args()
 source = args.source.expanduser().resolve(strict=True)

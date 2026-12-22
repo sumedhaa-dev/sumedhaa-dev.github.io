@@ -1,0 +1,4 @@
+<script defer src="{{ "js/vendor/gsap.min.js" | relURL }}"></script>
+<script defer src="{{ "js/vendor/ScrollTrigger.min.js" | relURL }}"></script>
+{{ $journey := resources.Get "journey.js" | minify | fingerprint }}
+<script defer src="{{ $journey.RelPermalink }}"></script>

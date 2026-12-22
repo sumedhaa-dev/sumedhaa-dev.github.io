@@ -1,0 +1,36 @@
+{{ define "main" }}
+<article class="letters">
+  <header class="letters-intro">
+    <h1>
+      {{ with resources.Get "images/newsletter/between-things-wordmark.webp" }}
+        {{ $wordmark := . | fingerprint }}
+        <img src="{{ $wordmark.RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Title }}">
+      {{ else }}
+        {{ .Title }}
+      {{ end }}
+    </h1>
+    <p>{{ .Description }}</p>
+    <a class="letters-subscribe" href="{{ .Params.publication }}/subscribe">Subscribe on Substack <span aria-hidden="true">↗</span></a>
+  </header>
+  {{ with .Params.latest }}
+  <section class="letters-feature" aria-labelledby="latest-letter">
+    <div class="letters-meta">Latest letter<time datetime="{{ .published }}">{{ time.Format "2 January 2006" .published }}</time></div>
+    <div>
+      <h2 id="latest-letter"><a href="{{ .url }}">{{ .title }}</a></h2>
+      <p>{{ .summary }}</p>
+      <a class="letters-read" href="{{ .url }}">Read on Substack ↗</a>
+    </div>
+  </section>
+  {{ end }}
+</article>
+<footer class="letters-footer">
+  {{ with resources.Get "images/newsletter/between-things-logo.webp" }}
+    {{ $logo := . | fingerprint }}
+    <img src="{{ $logo.RelPermalink }}" width="68" height="68" alt="Between Things">
+  {{ else }}
+    <span>bt.</span>
+  {{ end }}
+  <span>By {{ .Site.Data.profile.name }}</span>
+  <a href="{{ .Params.publication }}/archive">All letters ↗</a>
+</footer>
+{{ end }}

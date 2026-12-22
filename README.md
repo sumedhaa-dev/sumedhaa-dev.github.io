@@ -11,24 +11,15 @@ This site is built with Hugo using a customized copy of the `charlolamode` theme
 - `data/resume.yml` — résumé roles, skills, certifications, education, recognition, and volunteering. The `journey` list controls the order of experience and education entries on the shared timeline.
 - `content/resume/_index.md` — résumé page title, introduction, and PDF link.
 - `content/story/_index.md` — Story page text and search description.
-- `content/blog/_index.md` — blog title and introduction.
-- `content/blog/` and `content/travel/` — individual articles. Set `draft: false` when a post is ready to publish.
-- `data/home.yml` → `newsletter.url` — add a Substack URL when subscriptions are ready; the placeholder automatically becomes a subscription link.
+- `content/travel/` — travel journal entries.
+- `content/newsletter/_index.md` — Substack publication and featured letter.
 - `assets/css/extended/portfolio.css` — visual design, layout, responsive rules, and motion.
 - `layouts/` — page structure and reusable visual components. Page copy should usually be changed in `data/` or `content/`, rather than in a template.
 - `config.yml` — site URL, title, theme, and Hugo-wide options.
 
 If you change the site’s name, update both `data/profile.yml` and `config.yml` (`title`).
 
-## Add a post
-
-Create a blog post:
-
-```sh
-hugo new content/blog/my-post.md
-```
-
-Create a travel post:
+## Add a travel post
 
 ```sh
 hugo new content/travel/my-trip.md

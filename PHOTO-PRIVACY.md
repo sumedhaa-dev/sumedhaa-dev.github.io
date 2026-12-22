@@ -15,7 +15,7 @@ From the repository root, run
 python3 scripts/import_photo.py "$HOME/Pictures/Portfolio Originals/Dance/performance.jpg" dance stage-portrait
 ```
 
-Choose dance, travel, home or story and a new lowercase hyphenated slug.
+Choose dance, travel, home, newsletter or story and a new lowercase hyphenated slug.
 The importer writes a single reviewed-size WebP under assets/images. Inspect it
 before staging. Importing does not insert a photo into a page. Use the resource
 pattern in layouts/dance/list.html with descriptive alt text. The optional

@@ -1,12 +1,14 @@
 {{ define "main" }}
 <article class="portfolio-shell dance-page">
   <section class="dance-intro" aria-labelledby="dance-title">
+    {{ partial "dance-courtyard.html" . }}
     <header class="dance-heading">
       <p class="eyebrow">Dance</p>
       <h1 id="dance-title">{{ .Title }}</h1>
     </header>
     {{ $portrait := (resources.Get "images/dance/sumedhaa-bharatanatyam.webp") | fingerprint }}
-    <div class="dance-figure">
+    <div class="dance-figure" style="--portrait:url('{{ $portrait.RelPermalink }}')">
+      {{ partial "dance-lamps.html" . }}
       <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="Sumedhaa in a red and green Bharatanatyam costume, one arm arched above her head">
     </div>
     <div class="dance-note">

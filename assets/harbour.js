@@ -1,7 +1,10 @@
 (() => {
-  const legacy = ['#story', '#chapters', '#life', '#newsletter']
-  if (legacy.includes(location.hash)) {
-    location.replace('story/' + (location.hash === '#life' ? '#a-life-outside-the-screen' : location.hash))
+  if (location.hash === '#newsletter') {
+    location.replace('newsletter/')
+    return
+  }
+  if (location.hash === '#life') {
+    location.replace('story/#a-life-outside-the-screen')
     return
   }
   const root = document.querySelector('.harbour')
@@ -12,11 +15,9 @@
   const sunset = root.querySelector('.harbour-sunset')
   const night = root.querySelector('.harbour-night')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const scenes = ['sunrise', 'sunset', 'night']
   const presets = { sunrise: 6.6, sunset: 17.8, night: 22 }
   const clamp = n => Math.max(0, Math.min(1, n))
-  let phase, transition, manual, width, height, hour, displayedHour, warmth, frame, last = -100
-  try { manual = sessionStorage.getItem('harbour-scene') } catch {}
+  let phase, transition, width, height, hour, displayedHour, warmth, frame, last = -100
 
   // Approximate lunar elongation at local noon so each calendar day has
   // a stable phase, independent of the selected harbour lighting.
@@ -106,26 +107,16 @@
     ctx.restore()
   }
 
-  // A manual selection stays fixed until the visitor resets it or closes the tab.
-  function select(scene) {
-    manual = scene
-    try {
-      if (scene) sessionStorage.setItem('harbour-scene', scene)
-      else sessionStorage.removeItem('harbour-scene')
-    } catch {}
-    // Resume from the last rendered position if the button is pressed again.
-    const from = displayedHour
+  button.addEventListener('scenechange', () => {
     transition = null
-    light(from)
-  }
+    light(displayedHour)
+  })
 
   function light(from) {
     const now = new Date()
     phase = lunarPhase(now)
-    hour = scenes.includes(manual) ? presets[manual] :
-      now.getHours() + now.getMinutes()/60 + now.getSeconds()/3600
-    const scene = twilight(hour) >= .5 ? 'night' : hour >= 15.75 ? 'sunset' : 'sunrise'
-    root.dataset.scene = scene
+    const clock = button.updateScene(now, phase.lit)
+    hour = clock.manual ? presets[clock.manual] : clock.hour
     if (from !== undefined && !reduced.matches) {
       // Skip the invisible hours of full darkness at either end of the trip.
       const startHour = twilight(from) === 1 ? (hour < 12 ? 5.1 : 18.9) : from
@@ -134,20 +125,8 @@
         duration: Math.abs(endHour-startHour) > 5 ? 2200 : 1800 }
     }
 
-    const next = scenes[(scenes.indexOf(scene) + 1) % scenes.length]
-    button.title = 'Kochi · ' + scene + ' — switch to ' + next
-    if (scene === 'night') button.title += ' · Moon ' + Math.round(phase.lit*100) + '% illuminated'
-    if (manual) button.title += ' (Escape for automatic lighting)'
-    button.setAttribute('aria-label', button.title)
-    button.hidden = false
     paint(performance.now())
   }
-  button.addEventListener('click', () => {
-    select(scenes[(scenes.indexOf(root.dataset.scene) + 1) % scenes.length])
-  })
-  button.addEventListener('keydown', event => {
-    if (event.key === 'Escape') select(null)
-  })
 
   function resize() {
     width = canvas.clientWidth

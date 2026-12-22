@@ -1,0 +1,42 @@
+<svg class="court-lamps" aria-hidden="true" viewBox="0 0 600 620" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="court-brass">
+      <stop stop-color="#6f3c12"/><stop offset=".17" stop-color="#d1923c"/><stop offset=".32" stop-color="#fff0ad"/><stop offset=".48" stop-color="#c38327"/><stop offset=".72" stop-color="#75400e"/><stop offset=".94" stop-color="#efbd58"/><stop offset="1" stop-color="#9a5316"/>
+    </linearGradient>
+    <radialGradient id="court-glow">
+      <stop stop-color="#fff5a8" stop-opacity=".9"/><stop offset=".22" stop-color="#ffb134" stop-opacity=".55"/><stop offset="1" stop-color="#ff8516" stop-opacity="0"/>
+    </radialGradient>
+    <g id="court-lamp" fill="url(#court-brass)">
+      <ellipse cy="146" rx="43" ry="5" fill="#24160e" opacity=".32"/>
+      <g class="lamp-stem">
+      <path d="M-29 145q-2-7 9-9l3-7q15-2 13-19V55l-6-6 5-9V22h10v18l5 9-6 6v55q-2 17 13 19l3 7q11 2 9 9z"/>
+      <ellipse cy="134" rx="20" ry="4"/><ellipse cy="53" rx="10" ry="3"/>
+      <path stroke="#ffe3a3" d="M-26 141h52"/>
+      </g>
+      <path d="M-34 4Q-29 19-9 20l-3 6h24l-3-6Q29 19 34 4z"/>
+      <ellipse cy="4" rx="35" ry="5"/><ellipse cy="3" rx="30" ry="3" fill="#59300d"/>
+      <path d="M-7 4Q-2-7-6-17Q0-28 0-37Q0-28 6-17Q2-7 7 4z"/>
+      <ellipse cy="-6" rx="8" ry="3"/>
+      <path stroke="#ffe3a3" stroke-width="1.5" d="M-31 7Q0 13 31 7"/>
+    </g>
+  </defs>
+  {{ range $index, $x := slice 109 491 }}
+  <g class="court-lamp lamp-{{ $index }}" transform="translate({{ $x }} 596) scale(.75) translate(0 -146)">
+    <g class="lamp-spill" fill="url(#court-glow)">
+      <ellipse cy="146" rx="93" ry="15" opacity=".19"/>
+      <ellipse cy="154" rx="17" ry="17" opacity=".12"/>
+      <ellipse cy="-6" rx="96" ry="70" opacity=".18"/>
+    </g>
+    <use href="#court-lamp"/>
+    {{ range $wick, $at := slice -27 26 }}
+    <g transform="translate({{ $at }} 3)">
+      <g class="court-flame wick-{{ $wick }}">
+        <circle cy="-11" r="47" fill="url(#court-glow)"/>
+        <path fill="#ffac32" d="M0 0Q-9-3-1-24Q0-18 4-11Q7-2 0 0"/>
+        <path fill="#fffbd3" d="M0 0Q-5-4 0-14Q6-2 0 0"/>
+      </g>
+    </g>
+    {{ end }}
+  </g>
+  {{ end }}
+</svg>

@@ -1,0 +1,64 @@
+/* Between Things publication colours. */
+body:has(.letters) {
+  word-break:normal;
+  --paper:#f4f0e6;
+  --pine:#253c33;
+  background:var(--paper);
+  color:var(--pine);
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+}
+body:has(.letters) .portfolio-header { width:100%; background:var(--paper); }
+body:has(.letters) .main { width:100%; flex:1; display:flex; flex-direction:column; }
+body:has(.letters) .portfolio-nav :is(.nav-links,a),body .letters a { color:var(--pine); }
+body:has(.letters) a:focus-visible { outline-color:currentColor; }
+body:has(.letters) .nav-links a:last-child { text-decoration:underline; text-underline-offset:6px; }
+.letters { width:min(88%,930px); margin:auto; padding:clamp(40px,7vh,96px) 0; }
+.letters-intro { text-align:center; }
+.letters h1 img { width:min(100%,700px); height:auto; display:block; margin:auto; }
+.letters p { font:400 clamp(16px,1.4vw,19px)/1.55 'Outfit',sans-serif; }
+.letters-intro p { margin:20px auto 26px; max-width:42ch; text-wrap:balance; }
+body .letters .letters-subscribe {
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  padding:14px 25px;
+  border-radius:4px;
+  font:500 15px/1.4 'Outfit',sans-serif;
+  background:var(--pine);
+  color:var(--paper);
+}
+.letters-feature {
+  margin-top:clamp(50px,8vh,100px);
+  padding-top:clamp(30px,5vh,60px);
+  border-top:1px solid #253c3355;
+  display:grid;
+  grid-template-columns:1fr 3fr;
+  gap:24px;
+}
+.letters-meta { padding-top:7px; font:500 12px/1.6 'Outfit',sans-serif; text-transform:uppercase; letter-spacing:.15em; }
+.letters-meta time { display:block; margin-top:6px; font-size:14px; letter-spacing:normal; text-transform:none; font-weight:400; }
+.letters h2 { font:500 clamp(32px,3.7vw,50px)/1.06 'Cormorant Garamond',serif; letter-spacing:-.025em; text-wrap:balance; color:inherit; }
+.letters-feature p { margin:14px 0 20px; }
+.letters-read,.letters-footer a { font:400 15px/1.5 'Outfit',sans-serif; border-bottom:1px solid; padding-bottom:3px; }
+.letters a:hover,.letters-footer a:hover { opacity:.8; }
+body .letters-footer {
+  background:var(--pine);
+  color:var(--paper);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px max(5vw, (100vw - 960px)/2);
+  font:italic 500 20px 'Cormorant Garamond',serif;
+}
+.letters-footer img { width:68px; height:68px; }
+body .letters-footer a { margin-left:auto; color:inherit; }
+@media(max-width:650px) {
+  .letters-feature { grid-template-columns:1fr; gap:16px; }
+  .letters-meta { display:flex; align-items:center; justify-content:space-between; }
+  .letters-meta time { margin:0; }
+  .letters-footer img { width:44px; height:44px; }
+  body .letters-footer { gap:6px; font-size:17px; }
+}
+body .letters :is(p,h2,a) { word-break:normal; overflow-wrap:normal; hyphens:none; }

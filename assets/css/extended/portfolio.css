@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap');
 /* Shared theme foundation, typography, and responsive page layout. */
 :root {
   --theme:#faf6f0;
@@ -380,7 +379,7 @@ a:hover {
   color:#756b62;
 }
 
-.blog-grid .writing-card {
+.travel-post-grid .writing-card {
   min-height:235px;
 }
 
@@ -514,28 +513,6 @@ a:hover {
 
 .nav-links>a:hover {
   color:#a56e62;
-}
-
-.theme-toggle {
-  display:grid;
-  place-items:center;
-  padding:4px;
-  border:0;
-  background:transparent;
-  color:inherit;
-  cursor:pointer;
-}
-
-.theme-toggle #sun {
-  display:none;
-}
-
-.dark .theme-toggle #moon {
-  display:none;
-}
-
-.dark .theme-toggle #sun {
-  display:block;
 }
 
 .portfolio-footer {
@@ -4212,7 +4189,6 @@ body {
 }
 .page-neighbor-nav--home,.page-neighbor-nav--story { --neighbor-accent:#718260; --neighbor-rule:rgba(125,148,110,.32); }
 .page-neighbor-nav--resume { --neighbor-accent:#a56e62; --neighbor-rule:rgba(165,110,98,.28); }
-.page-neighbor-nav--blog { --neighbor-accent:#927b9b; --neighbor-rule:rgba(146,123,155,.3); }
 .page-neighbor-nav--travel { --neighbor-accent:#82759a; --neighbor-rule:rgba(130,117,154,.3); }
 .page-neighbor {
   display:flex;
@@ -4234,7 +4210,6 @@ body {
 .dark .page-neighbor-copy small { color:#c9bfb4; }
 .dark .page-neighbor-nav--home,.dark .page-neighbor-nav--story { --neighbor-accent:#b9c7a9; --neighbor-rule:rgba(178,197,157,.27); }
 .dark .page-neighbor-nav--resume { --neighbor-accent:#d5a4a0; --neighbor-rule:rgba(213,164,160,.25); }
-.dark .page-neighbor-nav--blog { --neighbor-accent:#d2b8db; --neighbor-rule:rgba(210,184,219,.25); }
 .dark .page-neighbor-nav--travel { --neighbor-accent:#c5b5e0; --neighbor-rule:rgba(197,181,224,.25); }
 @media(max-width:520px) {
   .page-neighbor-nav { gap:10px; margin-top:30px; padding:12px 0 14px; }
@@ -4421,10 +4396,10 @@ html:has(.harbour) { overflow-y:auto; }
 .harbour-cycle svg { display:block; }
 .harbour-cycle:hover { background:#ffffff29; border-radius:50%; }
 .harbour :focus-visible { outline-color:currentColor; }
-.harbour:not([data-scene=night]) .moon-symbol,
-.harbour[data-scene=night] .sun-symbol,
-.harbour[data-scene=sunrise] .dusk-arrow,
-.harbour[data-scene=sunset] .dawn-arrow { display:none; }
+[data-scene]:not([data-scene=night]) .moon-symbol,
+[data-scene=night] .sun-symbol,
+[data-scene=sunrise] .dusk-arrow,
+[data-scene=sunset] .dawn-arrow { display:none; }
 .harbour-copy { margin-top:clamp(44px,9svh,125px); }
 .harbour h1 {
   color:inherit;

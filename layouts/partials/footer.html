@@ -1,4 +1,4 @@
-{{ if not .IsHome }}
+{{ if and (not .IsHome) (not (.Param "hideFooter")) }}
 <footer class="portfolio-footer">
   <span>© {{ now.Format "2006" }} {{ .Site.Data.profile.name }}</span>
   <blockquote class="footer-quote">
@@ -8,12 +8,6 @@
   <a href="#top">Back to top ↑</a>
 </footer>
 <script>
-  const themeButton = document.getElementById('theme-toggle');
-  themeButton?.addEventListener('click', () => {
-    const isDark = document.body.classList.toggle('dark');
-    localStorage.setItem('pref-theme', isDark ? 'dark' : 'light');
-  });
-
   (() => {
     const dividers = [...document.querySelectorAll('[data-botanical-divider]')];
     if (!dividers.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

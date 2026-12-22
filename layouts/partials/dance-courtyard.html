@@ -1,0 +1,4 @@
+{{ $scene := resources.Get "images/dance/kerala-veranda.webp" | fingerprint }}
+<div class="veranda" aria-hidden="true">
+  <img class="veranda-art" src="{{ $scene.RelPermalink }}" alt="" fetchpriority="high">
+</div>

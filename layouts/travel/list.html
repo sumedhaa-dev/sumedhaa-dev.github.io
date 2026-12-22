@@ -23,7 +23,7 @@
       <h2>{{ $category.title }}</h2>
     </header>
     {{ if $categoryPosts }}
-    <div class="writing-grid blog-grid">
+    <div class="writing-grid travel-post-grid">
       {{ range $categoryPosts }}
       <a class="writing-card" href="{{ .RelPermalink }}">
         {{ partial "hydrangea-edge.html" . }}

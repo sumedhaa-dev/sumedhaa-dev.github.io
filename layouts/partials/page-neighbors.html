@@ -1,7 +1,7 @@
 {{ $page := . }}
 {{ $flow := slice }}
 {{ range .Site.Data.navigation.main }}
-  {{ if not (strings.Contains .url "#") }}
+  {{ if and (ne .url "/newsletter/") (not (strings.Contains .url "#")) }}
     {{ $flow = $flow | append . }}
   {{ end }}
 {{ end }}
@@ -9,7 +9,6 @@
   {{ $summaries := dict
     "story" "The person behind the work"
     "resume" "Work, experience and more"
-    "blog" "Notes on tools, systems and learning"
     "dance" "My Bharatanatyam practice"
     "travel" "Places, stories and little moments"
   }}
@@ -30,7 +29,7 @@
     {{ end }}
     {{ $previousIndex = mod (add $currentIndex (sub (len $flow) 1)) (len $flow) }}
     {{ $nextIndex = mod (add $currentIndex 1) (len $flow) }}
-    {{ if not (in (slice "story" "resume" "blog" "travel") $variant) }}
+    {{ if not (in (slice "story" "resume" "travel") $variant) }}
       {{ $variant = "story" }}
     {{ end }}
   {{ end }}

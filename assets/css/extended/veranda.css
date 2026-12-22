@@ -1,0 +1,149 @@
+@media(prefers-reduced-motion:no-preference) {
+  .court-flame { animation:lamp-flicker 2.7s ease-in-out infinite alternate; }
+  .court-flame.wick-1 { animation-duration:2.1s; animation-delay:-1.4s; }
+  .lamp-1 .court-flame { animation-direction:alternate-reverse; animation-delay:-.75s; }
+  @keyframes lamp-flicker {
+    0%,100% { transform:skewX(-3deg) scaleY(.96); opacity:.94; }
+    23% { transform:skewX(5deg) scaleY(1.06); opacity:1; }
+    41% { transform:skewX(1deg) scaleY(.89); opacity:.84; }
+    52%,81% { transform:skewX(-6deg) scaleY(1.02); opacity:1; }
+    68% { transform:skewX(2deg) scaleY(.94); opacity:.92; }
+  }
+}
+body#top:has(.veranda) {
+  --primary:#fff4df;
+  --secondary:#decebe;
+  --content:#fff1dd;
+  --accent:#ffda96;
+  background:#211610;
+}
+body#top:has(.veranda) .portfolio-header {
+  position:absolute;
+  inset:0 0 auto;
+  max-width:none;
+  padding:clamp(14px,3vh,32px) 5.4vw;
+  background:linear-gradient(#100a07bf,transparent);
+}
+body#top .dance-page {
+  max-width:none;
+  width:100%;
+  padding:0;
+  --dance-copy:var(--content);
+  --dance-accent:var(--accent);
+}
+body#top .dance-intro {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:100svh;
+  padding:13svh 0 9svh 5.4vw;
+  grid-template-columns:41vw 1fr;
+  grid-template-rows:1fr 1.4fr;
+}
+.veranda,.veranda-art,.veranda::after { position:absolute; inset:0; width:100%; height:100%; }
+.veranda { z-index:-1; background:#20140f; }
+.veranda-art { object-fit:fill; transition:filter .8s; }
+.veranda::after {
+  content:"";
+  background:linear-gradient(90deg,#170c0870,transparent 60%),linear-gradient(transparent 83%,#211610 100%);
+}
+body[data-scene=sunrise] .veranda-art { filter:saturate(.65) brightness(1.12); }
+body[data-scene=night] .veranda-art { filter:brightness(.45) saturate(.65); }
+body#top[data-scene=night]:has(.veranda) { background:#0e1523; }
+body[data-scene=night] .veranda::after {
+  background:linear-gradient(180deg,#05142e99,transparent 72%,#0e1523),linear-gradient(90deg,#09172d99,#102b5033);
+}
+body#top .dance-figure {
+  position:absolute;
+  left:73%;
+  bottom:10%;
+  transform:translateX(-50%);
+  height:min(72svh,58vw);
+  width:min(72svh,58vw);
+}
+.dance-figure .court-lamps { position:absolute; inset:0; width:100%; height:100%; }
+.dance-figure img, .dance-figure::after { transform-origin:center bottom; scale:.92; }
+body#top .dance-figure img {
+  filter:brightness(.96) saturate(.82) contrast(.96);
+  opacity:1;
+}
+body#top[data-scene=sunset] .dance-figure img {
+  filter:brightness(.89) saturate(.92) sepia(.15);
+}
+body#top[data-scene=night] .dance-figure img {
+  filter:brightness(.79) saturate(.8) contrast(1.04);
+}
+/* Match the light to the cutout without colouring the veranda or lamp flames. */
+.dance-figure::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+  mask:var(--portrait) center bottom / contain no-repeat;
+  background:linear-gradient(120deg,#fff6cf42,transparent 52%,#405d7033);
+}
+body[data-scene=sunset] .dance-figure::after {
+  background:linear-gradient(115deg,#ffd27366,transparent 54%,#702d1738);
+}
+body[data-scene=night] .dance-figure::after {
+  background:radial-gradient(ellipse 23% 39% at 50% 23%,#ffe1a823,transparent),
+    radial-gradient(ellipse 25% 35% at 22% 80%,#ffad4559,transparent),
+    radial-gradient(ellipse 25% 35% at 78% 80%,#ffad4559,transparent),
+    linear-gradient(#24396230,transparent 65%);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .dance-figure img { transition:filter .8s; }
+}
+body#top .dance-figure::before { width:45%; height:4%; bottom:-1.5%; background:radial-gradient(ellipse,#1e0c09ad,transparent 70%); }
+body#top .dance-page .page-neighbor-nav { width:min(89%,1040px); margin:0 auto; }
+body#top .dance-note p { max-width:36ch; }
+@media(max-aspect-ratio: 6/5), (max-width:767px) {
+  body#top .dance-intro {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    text-align:center;
+    padding:clamp(96px,12svh,140px) 5vw 0;
+    gap:12px;
+  }
+  body#top .dance-heading { width:100%; align-self:center; }
+  body#top .dance-heading h1 { font-size:min(14cqi,68px); }
+  body#top .dance-note p { margin:0 auto; font-size:16px; line-height:1.5; }
+  body#top .dance-links { justify-content:center; margin-top:6px; }
+  body#top .dance-figure {
+    order:3;
+    position:relative;
+    inset:auto;
+    transform:none;
+    align-self:center;
+    margin:auto 0 5svh;
+    height:clamp(290px,48svh,90vw);
+    width:100vw;
+  }
+  .veranda-art { object-fit:cover; object-position:80% 50%; height:72%; top:auto; mask-image:linear-gradient(transparent,black 36%); }
+  .veranda::after { background:linear-gradient(#1b1009 12%,#23150edb 37%,transparent 62%,transparent 90%,#211610); }
+  body[data-scene=night] .veranda::after { background:linear-gradient(#0e1523 12%,#0e1523df 39%,#0e152332 68%,#0e1523); }
+}
+@media(prefers-reduced-motion:reduce) { .veranda-art { transition:none; } }
+body#top .dance-note { grid-column:1; grid-row:2; }
+body#top .dance-figure { grid-area:auto; }
+body#top:has(.veranda) .portfolio-nav .nav-links { color:#fff1dd; transition:none; }
+body#top:has(.veranda) .portfolio-nav a:hover { color:#ffda96; }
+body#top:has(.veranda) .portfolio-footer { color:#decebe; }
+body#top:has(.veranda) .footer-quote a { color:#ffda96; }
+body#top[data-scene=sunrise] .veranda::after {
+  background:linear-gradient(90deg,#0b272d99,transparent 65%),linear-gradient(transparent 82%,#211610);
+}
+@media(max-aspect-ratio:6/5),(max-width:767px) {
+  body#top[data-scene=sunrise] .veranda::after { background:linear-gradient(#102b2b 12%,#173131e8 37%,transparent 62%,transparent 90%,#211610); }
+}
+.lamp-spill { opacity:0; }
+body[data-scene=night] .court-lamps {
+  --stem-light:.48;
+}
+.lamp-stem { opacity:var(--stem-light,1); }
+body[data-scene=night] .lamp-spill { opacity:1; }
+body[data-scene=night] .court-lamp use { filter:brightness(.72) saturate(.83); }
+body[data-scene=night] .court-flame circle { opacity:.32; r:32px; }
