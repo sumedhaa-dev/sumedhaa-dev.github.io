@@ -1,5 +1,10 @@
 {{ define "main" }}
 {{ $resume := .Site.Data.resume }}
+{{ $backwaters := resources.Get "images/resume/kochi-backwaters.webp" | fingerprint }}
+{{ $night := resources.Get "images/resume/kochi-night.webp" | fingerprint }}
+<div class="resume-backwaters" aria-hidden="true" style="--landscape:url('{{ $backwaters.RelPermalink }}')">
+  <div class="backwaters-night" style="--landscape:url('{{ $night.RelPermalink }}')"></div>
+</div>
 <article class="portfolio-shell section-page resume-page">
   <div class="resume-canopy-slot" aria-hidden="true">
     {{ partial "resume-canopy.html" . }}
@@ -32,7 +37,7 @@
         </span>
         {{ range $resume.journey }}
           {{ if eq .kind "chapter" }}
-        <header class="resume-timeline-chapter" id="{{ .anchor }}">
+        <header class="resume-timeline-chapter resume-section-heading" id="{{ .anchor }}">
           <p class="eyebrow">{{ .eyebrow }}</p><h2>{{ .title }}</h2>
         </header>
           {{ else }}
@@ -45,9 +50,9 @@
           <div class="resume-timeline-marker" aria-hidden="true"></div>
           {{ if eq .kind "experience" }}
           <div class="resume-role-card">
-            <p class="resume-company">{{ $entry.company }}</p><h3>{{ $entry.role }}</h3>
+            <p class="resume-company">{{ $entry.company }}</p><h3><button type="button" class="role-toggle" aria-expanded="false" aria-controls="role-{{ .index }}">{{ $entry.role }}</button></h3>
             <p class="resume-role-mobile-date">{{ $entry.dates }} · {{ $entry.location }}</p>
-            <ul>{{ range $pointIndex, $point := $entry.highlights }}<li><strong class="resume-highlight-heading">{{ index $entry.highlightHeadings $pointIndex }}</strong><span class="resume-highlight-text">{{ $point }}</span></li>{{ end }}</ul>
+            <div class="role-details" id="role-{{ .index }}"><div><ul>{{ range $pointIndex, $point := $entry.highlights }}<li><strong class="resume-highlight-heading">{{ index $entry.highlightHeadings $pointIndex }}</strong><span class="resume-highlight-text">{{ $point }}</span></li>{{ end }}</ul></div></div>
           </div>
           {{ else }}
           <div class="resume-role-card resume-education-card">
@@ -102,4 +107,5 @@
   </div>
   {{ partial "page-neighbors.html" . }}
 </article>
+{{ partial "journey-scripts.html" . }}
 {{ end }}

@@ -6,7 +6,7 @@ params:
   description: Sumedhaa is a Senior Software Engineer at FactSet in Hyderabad, building data platforms, cloud infrastructure, and AI-powered workflows.
   defaultTheme: light
   assets:
-    favicon: /images/favicon.ico
+    favicon: /images/sa.svg
 
 enableInlineShortcodes: true
 enableRobotsTXT: true

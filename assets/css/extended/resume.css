@@ -1,0 +1,161 @@
+.role-toggle {
+  display:flex; width:100%; align-items:center; justify-content:space-between;
+  min-height:36px; text-align:left; gap:12px; color:inherit; font:inherit;
+}
+.interactive .role-toggle::after { content:"+"; color:var(--rose); font:400 24px/1 var(--reading); }
+.interactive .role-toggle[aria-expanded=true]::after { content:"−"; }
+.role-details>div { overflow:hidden; }
+@media screen {
+  .interactive .role-details { display:grid; grid-template-rows:0fr; opacity:0; }
+  .interactive .resume-role-card:has([aria-expanded=true]) .role-details { grid-template-rows:1fr; opacity:1; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .interactive .role-details { transition:grid-template-rows .44s cubic-bezier(.22,.68,.28,1),opacity .32s; }
+}
+@media print {
+  .interactive .role-toggle::after { display:none; }
+  .resume-page .resume-content * { transform:none!important; opacity:1!important; }
+}
+.resume-page .resume-traveling-bloom { --resume-bloom-flight:.38s; }
+.resume-page .resume-traveling-bloom:not(.is-on-timeline):not(.is-burst) { transition:none; }
+
+/* Keep the branch and the current role in the same family of rose tones. */
+@media screen {
+  body#top[data-scene]:has(.resume-page) {
+    --rose:#904654;
+    --wash:#f4e9df;
+    --entry:#fffdf8;
+    --border:color-mix(in srgb,var(--primary) 17%,transparent);
+    isolation:isolate;
+    background:var(--theme);
+  }
+  body#top[data-scene=sunset]:has(.resume-page) {
+    --rose:#893e4d;
+    --wash:#f2d9cc;
+    --entry:#fff9f3;
+  }
+  body#top[data-scene=night]:has(.resume-page) {
+    --rose:#f0b8bd;
+    --wash:#243146;
+    --theme:#101e2e;
+    --entry:#182a3d;
+    --primary:#fff5e7;
+    --content:#e0e6eb;
+    --secondary:#becbd6;
+  }
+  body#top .resume-page :is(.resume-header,.resume-timeline-chapter,.resume-skill-list,.resume-skill-row,.resume-cert-list,.resume-cert-list li,.resume-recognition-list,.resume-recognition-row,.resume-coursework) {
+    border-color:var(--border);
+  }
+  body#top .resume-page :is(.resume-lead,.resume-section-heading p:not(.eyebrow),.resume-highlight-text,.resume-card-detail,.resume-coursework p,.resume-skill-row dd,.resume-cert-list li,.resume-recognition-detail,.resume-volunteer-card>p) {
+    color:var(--content);
+  }
+  body#top .resume-page :is(time,.resume-timeline-date span,.resume-role-mobile-date,.resume-card-kicker,.resume-card-topline p,.resume-recognition-organization) {
+    color:var(--secondary);
+  }
+  body#top .resume-page :is(.resume-highlight-heading,.resume-skill-row dt,.resume-section-nav a) { color:var(--primary); }
+  body#top .resume-page :is(.resume-company,.eyebrow,.resume-coursework summary,.resume-volunteer-card a) { color:var(--accent); }
+  body#top .resume-page .resume-download {
+    background:var(--primary); color:var(--theme)!important; border-color:transparent; box-shadow:none;
+  }
+  body#top .resume-section-nav {
+    background:color-mix(in srgb,var(--entry) 96%,transparent);
+    border-color:var(--border); box-shadow:0 4px 18px #06142808;
+  }
+  body#top .resume-page .resume-section-nav a:hover { background:var(--theme); color:var(--rose); }
+  body#top .resume-page .resume-recognition-list { border:0; }
+  body#top .resume-page .resume-recognition-row {
+    margin:0 0 18px; padding:clamp(16px,2vw,24px);
+  }
+  body#top .resume-page .is-current .resume-role-card {
+    border-color:color-mix(in srgb,var(--rose) 40%,var(--rim));
+  }
+  body#top .resume-page .is-current .resume-company { color:var(--rose); }
+  /* Draw the connecting rule only between consecutive entries. */
+  .resume-page .resume-timeline::before { display:none; }
+  .resume-page .resume-timeline-item { position:relative; }
+  .resume-timeline-item:has(+ .resume-timeline-item)::before {
+    content:""; position:absolute; left:180px; top:28px; bottom:-48px;
+    width:1px; background:var(--border);
+  }
+  @media(max-width:720px) {
+    .resume-timeline-item:has(+ .resume-timeline-item)::before { left:6.5px; bottom:-43px; }
+  }
+  body#top .resume-timeline .resume-timeline-marker {
+    background:var(--theme); border-color:var(--secondary); box-shadow:0 0 0 4px var(--theme);
+  }
+  body#top .resume-timeline .is-current .resume-timeline-marker {
+    border-color:var(--rose); box-shadow:0 0 0 5px color-mix(in srgb,var(--rose) 14%,transparent);
+  }
+  body#top .resume-page .role-toggle:hover { color:var(--rose); }
+}
+@media screen and (max-width:720px) {
+  body#top .resume-section-nav { flex-wrap:wrap; justify-content:center; gap:4px 12px; padding:10px; }
+  body#top .resume-section-nav a { padding:5px 0; }
+}
+
+/* A single stationary wash behind the scrolling reading column. */
+@media screen {
+  .resume-backwaters {
+    position:fixed; inset:0; pointer-events:none; z-index:-1; overflow:hidden;
+    background:linear-gradient(165deg,var(--wash),var(--theme) 56%);
+  }
+  .resume-backwaters::before {
+    content:""; position:absolute; inset:0;
+    background:var(--landscape) center bottom / 100% 100% no-repeat;
+    opacity:.64;
+    mask-image:linear-gradient(90deg,#000,#0006 7%,#0003 19%,#0002 40% 60%,#0003 81%,#0006 93%,#000),
+               linear-gradient(transparent 74%,#0007 94%,#000b);
+  }
+  [data-scene=sunset] .resume-backwaters::before {
+    mix-blend-mode:multiply; filter:sepia(.36) saturate(1.35); opacity:.48;
+  }
+  .backwaters-night {
+    position:absolute; inset:0; opacity:0; background:#101e2e;
+  }
+  .backwaters-night::before {
+    content:""; position:absolute; inset:0;
+    background:var(--landscape) center bottom / 100% 100% no-repeat;
+    opacity:.9;
+  }
+  [data-scene=night] .backwaters-night { opacity:1; }
+  [data-scene=night] .resume-backwaters::after { opacity:0; }
+  [data-scene=night] .resume-page .resume-timeline-sprig { opacity:.76; }
+}
+@media screen and (max-aspect-ratio: 6/5) {
+  .backwaters-night::before {
+    top:auto; height:65vw;
+    mask-image:linear-gradient(transparent,black 65%);
+  }
+  .backwaters-night::after {
+    content:""; position:absolute; inset:0 0 auto auto;
+    width:38vw; height:34vw;
+    background:var(--landscape) right top / 160vw auto no-repeat;
+    mask-image:radial-gradient(ellipse at top right,black,transparent 78%);
+  }
+  .resume-backwaters::before {
+    top:auto; height:65vw;
+    mask-image:linear-gradient(transparent,#0004 46%,#0005 75%,#000a);
+  }
+  .resume-backwaters::after {
+    content:""; position:absolute; inset:0 0 auto auto;
+    width:38vw; height:34vw;
+    background:var(--landscape) right top / 160vw auto no-repeat;
+    opacity:.25; mask-image:radial-gradient(ellipse at top right,black,transparent 72%);
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .backwaters-night,.resume-backwaters::after { transition:opacity .5s ease; }
+  .resume-backwaters::before { transition:opacity .5s ease,filter .5s ease; }
+}
+
+/* Keep award titles and their organisations free of legacy card styling. */
+.resume-page .resume-recognition-row :is(h3,.resume-recognition-organization) {
+  padding:0; border:0; background:transparent; box-shadow:none;
+  text-align:left; word-break:normal;
+}
+.resume-page .resume-recognition-row h3 {
+  font:500 clamp(23px,2vw,29px)/1.18 var(--display);
+}
+.resume-page .resume-recognition-organization { margin:5px 0 0; font:400 14px/1.5 var(--reading); }
+.resume-page .resume-recognition-detail { margin-top:10px; font-size:14px; }
+body#top .resume-page .resume-recognition-row time { color:var(--accent); font-weight:500; }

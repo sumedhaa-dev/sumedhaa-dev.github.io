@@ -1,0 +1,48 @@
+@font-face {
+  font-family:"Noto Sans Malayalam";
+  src:url("/fonts/sumedhaa-ml.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+.wordmark [lang="ml"], .name-reading [lang="ml"] {
+  font-family:"Noto Sans Malayalam",sans-serif;
+  letter-spacing:normal;
+}
+.wordmark [lang="ml"] { display:block; font-size:.9em; font-weight:620; line-height:1.3; }
+.harbour #harbour-name { margin-bottom:0; }
+.harbour .name-reading {
+  display:flex; align-items:center; gap:.65em;
+  margin:0 0 4.5svh; font:450 clamp(17px,min(1.7vw,2.8svh),26px)/1.5 var(--reading);
+}
+.name-reading .pronunciation {
+  display:flex; align-items:center; gap:.78em;
+  font:400 .92em/1.5 Arial, sans-serif; letter-spacing:normal; opacity:.85;
+}
+.name-reading .pronunciation::before { content:""; width:.22em; height:.22em; border-radius:50%; background:currentColor; opacity:.65; }
+@media(max-width:480px) {
+  .journey-scroll .harbour .harbour-copy { margin-top:3svh; }
+  .harbour .name-reading { margin-bottom:3.25svh; }
+}
+.name-origin { position:relative; }
+.name-origin button {
+  color:inherit; font:inherit; cursor:pointer;
+  text-decoration:underline dotted color-mix(in srgb,currentColor 45%,transparent) 1px;
+  text-underline-offset:.26em;
+}
+#name-meaning {
+  position:absolute; z-index:1; top:100%; left:0;
+  display:grid; grid-template-columns:auto auto; gap:.12em .55em; width:max-content; max-width:85vw;
+  padding:.75em 1em .85em; border-radius:8px;
+  border-top:8px solid transparent; background-clip:padding-box;
+  background-color:#fcf8f0; color:#103f46;
+  filter:drop-shadow(0 3px 7px #06152a19);
+  font:400 14px/1.4 var(--reading);
+  visibility:hidden; opacity:0; transform:translateY(-4px);
+}
+#name-meaning em { grid-column:1 / -1; font:500 italic 19px/1.2 var(--display); margin-bottom:.2em; }
+.harbour[data-scene=sunset] #name-meaning { background-color:#fff2e9; color:#421e39; }
+.harbour[data-scene=night] #name-meaning { background-color:#112941; color:#fff3da; }
+.name-origin button[aria-expanded=true] + #name-meaning { visibility:visible; opacity:1; transform:none; }
+@media(prefers-reduced-motion:no-preference) {
+  #name-meaning { transition:opacity .2s,transform .2s,visibility .2s; }
+}

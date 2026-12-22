@@ -1,0 +1,36 @@
+@media screen {
+  :is(.resume-page,.travel-page) {
+    --glass:rgba(255,255,255,.29);
+    --shine:#ffffff70;
+    --rim:#ffffffdb;
+    --shade:#49352616;
+  }
+  [data-scene=night] :is(.resume-page,.travel-page) {
+    --glass:rgba(21,42,65,.42);
+    --shine:#d9eaff20;
+    --rim:#e1edff70;
+    --shade:#01081740;
+  }
+  body#top :is(.resume-page,.travel-page) :is(.resume-role-card,.resume-volunteer-card,.resume-recognition-row,.writing-card) {
+    position:relative;
+    border:1px solid var(--border); border-radius:18px;
+    background:color-mix(in srgb,var(--entry) 86%,transparent);
+    box-shadow:0 6px 22px var(--shade), inset 0 1px 1px var(--rim);
+  }
+  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+    @media not (prefers-reduced-transparency:reduce) {
+      body#top :is(.resume-page,.travel-page) :is(.resume-role-card,.resume-volunteer-card,.resume-recognition-row,.writing-card) {
+        background:linear-gradient(155deg,var(--shine),transparent 54%),var(--glass);
+        -webkit-backdrop-filter:blur(14px) saturate(115%);
+        backdrop-filter:blur(14px) saturate(115%);
+        border-color:var(--rim) color-mix(in srgb,var(--rim) 55%,transparent) var(--border);
+        box-shadow:inset 0 1px 2px var(--rim),inset 0 -2px 5px var(--shade),0 7px 24px var(--shade);
+      }
+    }
+  }
+  body#top .travel-page .writing-card p { color:var(--content); }
+  body#top .travel-page .writing-card .text-link { color:var(--accent); border-color:currentColor; }
+  body#top .travel-page .writing-card:is(:hover,:focus-visible) {
+    border-color:color-mix(in srgb,var(--accent) 40%,var(--rim));
+  }
+}

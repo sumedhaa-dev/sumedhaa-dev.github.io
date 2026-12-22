@@ -46,7 +46,25 @@
   (() => {
     const timeline = document.querySelector('[data-resume-timeline]');
     const bloom = timeline?.querySelector('.resume-traveling-bloom');
-    if (!timeline || !bloom || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!timeline || !bloom) return;
+    const manualRoles = new WeakSet();
+    let arrival = 0;
+    const toggles = timeline.querySelectorAll('.role-toggle');
+    function expand(button, open) {
+      button.setAttribute('aria-expanded', String(open));
+      document.getElementById(button.getAttribute('aria-controls')).inert = !open;
+    }
+    for (const button of toggles) {
+      expand(button, false);
+      button.addEventListener('click', () => {
+        manualRoles.add(button);
+        expand(button, button.getAttribute('aria-expanded') !== 'true');
+      });
+    }
+    timeline.classList.add('interactive');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let previousEntry;
+
 
     const entries = [...timeline.querySelectorAll('.resume-timeline-item')];
     const canopyOrigin = document.querySelector('.resume-canopy-origin');
@@ -56,14 +74,14 @@
     const updateBloom = () => {
       frame = 0;
       if (!entries.length) return;
-      const focusLine = innerHeight * 0.46;
+      const focusLine = Math.min(innerHeight * 0.46, innerWidth <= 720 ? 332 : 300);
       const scrollY = window.scrollY;
       const timelineBounds = timeline.getBoundingClientRect();
       const originBounds = canopyOrigin?.getBoundingClientRect();
       const firstMarker = entries[0].querySelector('.resume-timeline-marker').getBoundingClientRect();
       const originY = originBounds ? originBounds.top + originBounds.height / 2 + scrollY : 0;
       const landingY = firstMarker.top + firstMarker.height / 2 + scrollY;
-      const fallDistance = Math.max(1, landingY - originY);
+      const fallDistance = Math.max(1, landingY - focusLine);
       const fallProgress = originBounds ? clamp(scrollY / fallDistance, 0, 1) : 1;
       const atCanopy = Boolean(originBounds && scrollY <= 1);
       const isFalling = Boolean(originBounds && scrollY > 1 && fallProgress < 1);
@@ -74,16 +92,11 @@
         return markerBounds.top + markerBounds.height / 2;
       };
       let activeCenter = markerCenter(activeEntry);
-      let closestDistance = Math.abs(activeCenter - focusLine);
-
       for (const entry of (timelineActive ? entries.slice(1) : [])) {
         const center = markerCenter(entry);
-        const distance = Math.abs(center - focusLine);
-        if (distance < closestDistance) {
-          activeEntry = entry;
-          activeCenter = center;
-          closestDistance = distance;
-        }
+        if (center > focusLine) break;
+        activeEntry = entry;
+        activeCenter = center;
       }
 
       const finalEntry = entries[entries.length - 1];
@@ -93,6 +106,7 @@
         activeEntry = finalEntry;
         activeCenter = finalCenter;
       }
+      const current = timelineActive ? activeEntry : null;
       entries.forEach(entry => entry.classList.toggle('is-current', timelineActive && entry === activeEntry));
       bloom.classList.toggle('is-falling', isFalling);
       bloom.classList.toggle('is-on-timeline', timelineActive && !timelineComplete);
@@ -121,6 +135,17 @@
         bloom.style.left = `${marker.left + marker.width / 2 - timelineBounds.left - bloom.offsetWidth / 2}px`;
         bloom.style.transform = `translateY(${activeCenter - timelineBounds.top - bloom.offsetHeight / 2}px)`;
       }
+      if (current !== previousEntry) {
+        previousEntry = current;
+        const token = ++arrival;
+        const toggle = current?.querySelector('.role-toggle');
+        if (toggle) {
+          const flight = bloom.getAnimations().filter(a => a.transitionProperty === 'transform');
+          Promise.allSettled(flight.map(a => a.finished)).then(() => {
+            if (token === arrival && !manualRoles.has(toggle)) expand(toggle, true);
+          });
+        }
+      }
       bloom.style.setProperty('--bloom-sway-x', `${swayX}px`);
       bloom.style.setProperty('--bloom-sway-rotation', `${swayRotation}deg`);
     };
@@ -128,6 +153,7 @@
       if (!frame) frame = requestAnimationFrame(updateBloom);
     };
 
+    new ResizeObserver(scheduleUpdate).observe(timeline);
     addEventListener('scroll', scheduleUpdate, { passive: true });
     addEventListener('resize', scheduleUpdate, { passive: true });
     addEventListener('pointermove', event => {

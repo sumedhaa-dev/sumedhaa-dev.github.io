@@ -17,7 +17,7 @@
     <canvas data-moon="{{ $moon.RelPermalink }}"></canvas>
   </div>
   <header class="harbour-header">
-    <a class="wordmark" href="{{ "/" | relURL }}" aria-label="Home">S</a>
+    <a class="wordmark" href="{{ "/" | relURL }}" aria-label="Home"><span lang="ml">സ</span></a>
     <nav aria-label="Main navigation">
       {{ range .Site.Data.navigation.main }}<a href="{{ .url | relURL }}">{{ .label }}</a>{{ end }}
     </nav>
@@ -26,6 +26,14 @@
   <div class="harbour-copy">
     <div class="journey-panel is-current">
     <h1 id="harbour-name">{{ $profile.name }}</h1>
+    <p class="name-reading"><span class="name-origin">
+      <button type="button" aria-expanded="false" aria-controls="name-meaning" aria-describedby="name-meaning"><span lang="ml">സുമേധ</span></button>
+      <span id="name-meaning">
+        <em>From Sanskrit</em>
+        <span><span lang="sa">सु</span> (su)</span> <span>· good</span>
+        <span><span lang="sa">मेधा</span> (medhā)</span> <span>· wisdom</span>
+      </span>
+    </span><span class="pronunciation" title="Approximately soo-MAY-dhaa">/sʊˈmeːd̪ʱɑː/</span></p>
     <p class="harbour-intro">{{ $hero.introduction }}</p>
     <div class="harbour-links">
       <a href="#chapters">{{ $hero.resume_label }} <span aria-hidden="true">↓</span></a>

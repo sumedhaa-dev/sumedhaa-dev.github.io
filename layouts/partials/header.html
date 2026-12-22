@@ -1,7 +1,7 @@
 {{ if not .IsHome }}
 <header class="portfolio-header">
   <nav class="portfolio-nav" aria-label="Main navigation">
-    <a class="wordmark" href="{{ "/" | relURL }}" aria-label="Home">{{ substr .Site.Data.profile.name 0 1 }}</a>
+    <a class="wordmark" href="{{ "/" | relURL }}" aria-label="Home"><span lang="ml">സ</span></a>
     <div class="nav-links">
       {{ range .Site.Data.navigation.main }}
       {{ if not (and (eq $.Section "story") (eq .url "/newsletter/")) }}

@@ -3112,19 +3112,10 @@ body {
 }
 .resume-journey-timeline { padding-bottom:8px; }
 .resume-timeline-chapter {
-  margin:30px 0 20px 204px;
-  padding:15px 0 0;
-  border-top:1px solid #eadbd4;
+  position:relative;
+  margin:32px 0 16px;
+  padding:28px 0 12px;
   scroll-margin-top:90px;
-}
-.resume-timeline-chapter .eyebrow { margin:0 0 3px; font-size:13px; }
-.resume-timeline-chapter h2 {
-  margin:0;
-  color:#403631;
-  font-family:'Cormorant Garamond',serif;
-  font-size:32px;
-  font-weight:400;
-  line-height:1.1;
 }
 .resume-skill-grid { column-gap:28px; row-gap:8px; }
 .resume-skill-card {
@@ -3157,8 +3148,7 @@ body {
 .dark .resume-skill-card h3 { color:#e6c2c5; }
 .dark .resume-tags li { border:0; background:#403438; color:#e6d8d1; }
 @media(max-width:720px) {
-  .resume-timeline-chapter { margin:24px 0 18px 26px; padding-top:12px; }
-  .resume-timeline-chapter h2 { font-size:28px; }
+  .resume-timeline-chapter { margin-top:24px; padding-top:20px; }
   .resume-skill-grid { column-gap:16px; }
 }
 @media print {
