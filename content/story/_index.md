@@ -1,4 +1,5 @@
 ---
+heading: A little about me.
 title: Story
 description: The person behind the work, and the questions that keep me curious.
 eyebrow: The person behind the work

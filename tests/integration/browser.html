@@ -1,0 +1,99 @@
+<!doctype html>
+<meta charset="utf-8">
+<pre id="result">Running</pre>
+<iframe height="850"></iframe>
+<script type="module">
+import { getScene, twilight, transitionTo } from './lighting.js'
+import { lunarPhase } from './astronomy.js'
+
+const frame = document.querySelector('iframe')
+const result = document.querySelector('#result')
+
+function check(ok, message) {
+  if (!ok) throw new Error(message)
+}
+
+function testLighting() {
+  const settings = { dawn: 6, goldenHour: 16, dusk: 18, transitionMs: { short: 1, long: 2 } }
+  for (const [hour, expected] of [
+    [0, 'night'], [6, 'night'], [6.01, 'sunrise'], [15.99, 'sunrise'],
+    [16, 'sunset'], [17.99, 'sunset'], [18, 'night'], [23, 'night']
+  ]) {
+    check(getScene(hour, settings) === expected, 'Wrong scene at ' + hour)
+    check((twilight(hour, settings) >= 0.5) === (expected === 'night'), 'Sky mismatch at ' + hour)
+  }
+  check(transitionTo(22, 7, settings).from === 5.5, 'Night should fade into dawn')
+  check(transitionTo(17, 22, settings).to === 18.5, 'Sunset should fade into night')
+}
+
+async function visit(path) {
+  result.textContent = frame.width + 'px ' + path
+  const loaded = new Promise(resolve => { frame.onload = resolve })
+  frame.src = path
+  await loaded
+  const doc = frame.contentDocument
+  await doc.fonts.ready
+  check(doc.querySelector('h1'), 'Missing heading')
+  check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth + 1, 'Overflow')
+  check([...doc.images].every(image => image.naturalWidth), 'Broken image')
+  check([...doc.querySelectorAll('button')].every(b => b.textContent.trim() || b.ariaLabel), 'Unnamed button')
+  return doc
+}
+
+async function testWidth(width) {
+  frame.width = width
+  sessionStorage.setItem('harbour-scene', 'sunrise')
+  const home = await visit('/')
+  const sky = home.querySelector('.harbour-ready')
+  const button = home.querySelector('.harbour-cycle')
+  const canvas = sky.querySelector('canvas')
+  for (const name of ['sunrise', 'sunset', 'night']) {
+    check(sky.dataset.scene === name, 'Expected ' + name)
+    const dark = name === 'night'
+    check(sky.classList.contains('harbour-dark-ink') !== dark, 'Incorrect text contrast')
+    const alpha = canvas.getContext('2d').getImageData(5, 5, 1, 1).data[3]
+    check(dark ? alpha === 255 : alpha === 0, 'Incorrect night layer')
+    if (!dark) button.click()
+  }
+
+  const night = home.querySelector('.harbour-night')
+  const source = night.src
+  night.removeAttribute('src')
+  home.dispatchEvent(new Event('visibilitychange'))
+  const [red, , blue, alpha] = canvas.getContext('2d').getImageData(5, 5, 1, 1).data
+  check(blue > red && alpha === 255, 'Missing artwork must leave a dark sky')
+  night.src = source
+  await night.decode()
+
+  const panels = home.querySelectorAll('.journey-panel')
+  for (const deltaY of [1200, 90, 12]) {
+    frame.contentWindow.dispatchEvent(new WheelEvent('wheel', { deltaY }))
+  }
+  check(panels[1].classList.contains('is-current'), 'One gesture must advance one chapter')
+  check(panels[0].inert, 'Inactive chapter is focusable')
+
+  for (const path of ['/story/', '/resume/', '/dance/', '/travel/', '/newsletter/']) {
+    const doc = await visit(path)
+    check(doc.body.dataset.scene === 'night', 'Lost theme preference')
+    const skip = doc.querySelector('.skip-link')
+    skip.focus()
+    check(doc.activeElement === skip && doc.querySelector(skip.hash), 'Skip link')
+    if (path === '/resume/' || path === '/travel/') {
+      const toggle = doc.querySelector('.role-toggle, .travel-atlas-toggle')
+      const before = toggle.ariaExpanded
+      toggle.click()
+      check(toggle.ariaExpanded !== before, 'Inactive control')
+    }
+  }
+}
+
+try {
+  testLighting()
+  check(lunarPhase(new Date(2024, 3, 8)).lit === 0, 'New moon')
+  check(lunarPhase(new Date(2024, 3, 23)).lit > .98, 'Full moon')
+  for (const width of [390, 1440]) await testWidth(width)
+  result.textContent = 'Passed'
+} catch (error) {
+  result.textContent += ' — ' + error.message
+}
+</script>

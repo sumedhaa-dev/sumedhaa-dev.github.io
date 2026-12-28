@@ -1,24 +1,25 @@
 {{ define "main" }}
+{{ $data := partialCached "site-data.html" . }}
 <article class="portfolio-shell dance-page">
   <section class="dance-intro" aria-labelledby="dance-title">
-    {{ partial "dance-courtyard.html" . }}
+    {{ partial "illustrations/dance-courtyard.html" . }}
     <header class="dance-heading">
-      <p class="eyebrow">Dance</p>
+      <p class="eyebrow">{{ .Params.eyebrow }}</p>
       <h1 id="dance-title">{{ .Title }}</h1>
     </header>
     {{ $portrait := (resources.Get "images/dance/sumedhaa-bharatanatyam.webp") | fingerprint }}
     <div class="dance-figure" style="--portrait:url('{{ $portrait.RelPermalink }}')">
-      {{ partial "dance-lamps.html" . }}
-      <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="Sumedhaa in a red and green Bharatanatyam costume, one arm arched above her head">
+      {{ partial "illustrations/dance-lamps.html" . }}
+      <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="{{ .Params.portrait_alt }}">
     </div>
     <div class="dance-note">
       {{ .Content }}
       <div class="dance-links">
-        <a class="text-link" href="{{ .Site.Data.home.beyond_work.dance_instagram.url }}">Watch on Instagram <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="mailto:{{ .Site.Data.profile.email }}?subject=Dance%20enquiry">Get in touch <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="{{ $data.dance.instagram }}">{{ i18n "instagram" }} <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="mailto:{{ $data.profile.email }}?subject=Dance%20enquiry">{{ i18n "contact" }} <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
-  {{ partial "page-neighbors.html" . }}
+  {{ partial "navigation/page-neighbors.html" . }}
 </article>
 {{ end }}

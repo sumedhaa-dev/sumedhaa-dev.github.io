@@ -1,0 +1,19 @@
+/* Keep ordinary words intact while allowing narrow layouts to shrink and wrap. */
+body {
+  word-break:normal;
+  overflow-wrap:normal;
+  hyphens:none;
+}
+
+.portfolio-shell,.portfolio-shell>*,.portfolio-shell section,.portfolio-shell header,.portfolio-shell p,.portfolio-shell h1,.portfolio-shell h2,.portfolio-shell h3,.portfolio-shell a,.writing-grid,.writing-card {
+  min-width:0;
+  max-width:100%;
+}
+
+.writing-grid {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+}
+
+.nav-links {
+  min-width:0;
+}

@@ -1,11 +1,16 @@
 main:
   - label: Story
     url: /story/
+    summary: The person behind the work
   - label: Résumé
     url: /resume/
+    summary: Work, experience and more
   - label: Dance
     url: /dance/
+    summary: My Bharatanatyam practice
   - label: Travel
     url: /travel/
+    summary: Places, stories and little moments
   - label: Newsletter
     url: /newsletter/
+    hide_on: [story]

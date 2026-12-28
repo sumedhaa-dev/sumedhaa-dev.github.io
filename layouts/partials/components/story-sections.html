@@ -1,0 +1,20 @@
+{{ $data := partialCached "site-data.html" . }}
+{{ $home := $data.home }}
+{{ range $home.chapters.roles }}
+<article class="journey-panel work-slide" aria-label="{{ $home.chapters.title }}">
+  <span class="work-year" aria-hidden="true">{{ .year }}</span>
+  <p class="work-meta">{{ .meta }}</p>
+  <h2>{{ .title }}</h2>
+  <p class="work-summary">{{ .summary }}</p>
+</article>
+{{ end }}
+<section class="journey-panel work-slide">
+  <h2>{{ $home.story.eyebrow }}</h2>
+  <p class="work-summary">{{ $home.story.copy }}</p>
+  <div class="harbour-links">
+    {{ partial "components/resume-link.html" (dict "direct" true) }}
+    {{ range where $data.profile.socials "show_on_home" true }}
+      <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }} <span aria-hidden="true">↗</span></a>
+    {{ end }}
+  </div>
+</section>

@@ -1,81 +1,99 @@
+eyebrow: Work & learning
+sections:
+  - id: experience
+    label: Experience
+    eyebrow: The work
+    description: A path through data, cloud infrastructure, and tools for working with information.
+  - id: education
+    label: Education
+    eyebrow: The foundations
+  - id: skills
+    label: Skills
+    eyebrow: The toolkit
+    title: Technical skills
+  - id: certifications
+    label: Certifications
+    eyebrow: Continuing to learn
+  - id: recognition
+    label: Recognition
+    eyebrow: Milestones
+  - id: volunteering
+    label: Volunteering
+    eyebrow: Community
+
 experience:
   - company: FactSet
     role: Senior Software Engineer
     dates: Jan 2026 – Present
     location: Hyderabad, India
     highlights:
-      - Architected an MCP server that exposed FactSet's data catalog and query execution capabilities as LLM-callable tools, enabling AI-assisted data discovery and analysis.
-      - Designed and implemented agentic workflows for Data Navigator, orchestrating data discovery, query execution, and insight generation across data services.
-      - Developed Elasticsearch-based search capabilities for Data Navigator to improve retrieval of relevant data assets and search results.
-    highlightHeadings:
-      - Agentic AI platform
-      - Agentic Data Navigator workflows
-      - Intelligent data search
+      - heading: Agentic AI platform
+        text: Architected an MCP server that exposed FactSet's data catalog and query execution capabilities as LLM-callable tools, enabling AI-assisted data discovery and analysis.
+      - heading: Agentic Data Navigator workflows
+        text: Designed and implemented agentic workflows for Data Navigator, orchestrating data discovery, query execution, and insight generation across data services.
+      - heading: Intelligent data search
+        text: Developed Elasticsearch-based search capabilities for Data Navigator to improve retrieval of relevant data assets and search results.
   - company: FactSet
     role: Software Engineer III
     dates: Apr 2023 – Jan 2026
     location: Hyderabad, India
     highlights:
-      - Designed and implemented a data pipeline to bulk transfer 500K+ files, unifying archive and retrieval mechanisms and reducing storage costs by 20%.
-      - Played a key role in FactSet's flagship product, SDF (Standard Data Feeds), by managing the curation of data from diverse sources within the FactSet ecosystem. Executed complex data transformations, ensuring a seamless client experience for a substantial customer base exceeding 4,000 across data feeds.
-      - In a high-performance agile team, developed 30+ data feeds for the Banking, Insurance, Oil and Gas (Deep Sector) using Airflow, performing intricate data transformations within a set deadline.
-      - Led the successful Proof-of-Concept and rollout of Crossplane, packaging, versioning, and validating compositions in CI, and publishing to AWS ECR; enabled reusable infrastructure patterns that supported the SQS Service Catalog module, reducing manual configuration effort by over 30%.
-      - Planned and executed EKS Service Catalog backend upgrades from Kubernetes 1.29 to 1.32 across environments, validating add-on compatibility, migrating worker nodes to Amazon Linux 2023, and strengthening security posture with zero downtime.
-      - Improved cluster efficiency for the Service Catalog backend by implementing native kubelet garbage collection through custom launch templates and user data, and retiring the Cache DaemonSet, leading to reduced disk pressure and alert noise.
-      - Developed data pipelines to integrate Concordance API with Scripts Asia dataset, consisting of text data from Asian languages.
-    highlightHeadings:
-      - High volume file transfer
-      - Standard Data Feeds
-      - Data feed engineering
-      - Crossplane infrastructure
-      - Zero downtime EKS upgrades
-      - Kubernetes cluster efficiency
-      - Multilingual data integration
+      - heading: High volume file transfer
+        text: Designed and implemented a data pipeline to bulk transfer 500K+ files, unifying archive and retrieval mechanisms and reducing storage costs by 20%.
+      - heading: Standard Data Feeds
+        text: Played a key role in FactSet's flagship product, SDF (Standard Data Feeds), by managing the curation of data from diverse sources within the FactSet ecosystem. Executed complex data transformations, ensuring a seamless client experience for a substantial customer base exceeding 4,000 across data feeds.
+      - heading: Data feed engineering
+        text: In a high-performance agile team, developed 30+ data feeds for the Banking, Insurance, Oil and Gas (Deep Sector) using Airflow, performing intricate data transformations within a set deadline.
+      - heading: Crossplane infrastructure
+        text: Led the successful Proof-of-Concept and rollout of Crossplane, packaging, versioning, and validating compositions in CI, and publishing to AWS ECR; enabled reusable infrastructure patterns that supported the SQS Service Catalog module, reducing manual configuration effort by over 30%.
+      - heading: Zero downtime EKS upgrades
+        text: Planned and executed EKS Service Catalog backend upgrades from Kubernetes 1.29 to 1.32 across environments, validating add-on compatibility, migrating worker nodes to Amazon Linux 2023, and strengthening security posture with zero downtime.
+      - heading: Kubernetes cluster efficiency
+        text: Improved cluster efficiency for the Service Catalog backend by implementing native kubelet garbage collection through custom launch templates and user data, and retiring the Cache DaemonSet, leading to reduced disk pressure and alert noise.
+      - heading: Multilingual data integration
+        text: Developed data pipelines to integrate Concordance API with Scripts Asia dataset, consisting of text data from Asian languages.
   - company: FactSet
     role: Software Engineer II
     dates: Apr 2022 – Apr 2023
     location: Hyderabad, India
     highlights:
-      - Developed a scalable and serverless PySpark Rules Engine in AWS, equipped with configurable rules, that enables the internal teams and clients to process any CSV/PSV data through low code ETL processes, thereby reducing time to market, increasing revenue and sales, while allowing for automated deployments.
-      - Migrated Standard Data Feeds, a legacy system to the Snowflake Data Cloud.
-      - Designed and developed customised ETL pipelines with event-driven serverless infrastructure for 3 data providers orchestrated using Airflow.
-      - Implemented automation of data delivery pipelines and redesigned the architecture for 7 data pipelines into 2 distinct projects (ingestion and delivery) in Airflow, resulting in an 80% decrease in costs and a 20% increase in efficiency, as measured by reduced resource utilization.
-      - Streamlined and automated blue-green deployment for 4 projects utilizing Terraform, an Infrastructure as Code tool.
-      - Mentored and guided junior engineers to develop customized data pipelines.
-    highlightHeadings:
-      - Serverless PySpark Rules Engine
-      - Snowflake migration
-      - Event driven data pipelines
-      - Airflow pipeline optimization
-      - Blue green deployment automation
-      - Engineering mentorship
+      - heading: Serverless PySpark Rules Engine
+        text: Developed a scalable and serverless PySpark Rules Engine in AWS, equipped with configurable rules, that enables the internal teams and clients to process any CSV/PSV data through low code ETL processes, thereby reducing time to market, increasing revenue and sales, while allowing for automated deployments.
+      - heading: Snowflake migration
+        text: Migrated Standard Data Feeds, a legacy system to the Snowflake Data Cloud.
+      - heading: Event driven data pipelines
+        text: Designed and developed customised ETL pipelines with event-driven serverless infrastructure for 3 data providers orchestrated using Airflow.
+      - heading: Airflow pipeline optimization
+        text: Implemented automation of data delivery pipelines and redesigned the architecture for 7 data pipelines into 2 distinct projects (ingestion and delivery) in Airflow, resulting in an 80% decrease in costs and a 20% increase in efficiency, as measured by reduced resource utilization.
+      - heading: Blue green deployment automation
+        text: Streamlined and automated blue-green deployment for 4 projects utilizing Terraform, an Infrastructure as Code tool.
+      - heading: Engineering mentorship
+        text: Mentored and guided junior engineers to develop customized data pipelines.
   - company: FactSet
     role: Software Engineer I
     dates: Dec 2020 – Apr 2022
     location: Hyderabad, India
     highlights:
-      - Designed and implemented an elastic search cache, providing a blue-green database refresh using Airflow.
-      - Developed and implemented 13 endpoints within a centralized serverless API in AWS to accommodate three distinct feeds/providers, facilitating the delivery of a variety of document types.
-      - Collaborated with cross-functional teams to design, develop, and maintain high-quality, performant, and resilient pipelines, while adhering to agile methodologies.
-      - Addressed queries and provided support for high-priority bugs in the integration, concordance, and feed distribution technologies developed by the team.
-    highlightHeadings:
-      - Elasticsearch caching
-      - Serverless AWS API
-      - Resilient data pipelines
-      - Production support
+      - heading: Elasticsearch caching
+        text: Designed and implemented an elastic search cache, providing a blue-green database refresh using Airflow.
+      - heading: Serverless AWS API
+        text: Developed and implemented 13 endpoints within a centralized serverless API in AWS to accommodate three distinct feeds/providers, facilitating the delivery of a variety of document types.
+      - heading: Resilient data pipelines
+        text: Collaborated with cross-functional teams to design, develop, and maintain high-quality, performant, and resilient pipelines, while adhering to agile methodologies.
+      - heading: Production support
+        text: Addressed queries and provided support for high-priority bugs in the integration, concordance, and feed distribution technologies developed by the team.
 
   - company: Dexlock
     role: Software Engineer
     dates: Sep 2020 – Dec 2020
     location: Kochi, India
     highlights:
-      - Developed a metro ticket booking system, using ReactJS and MongoDB, along with RESTful APIs developed in Java.
-      - Designed and developed a feature-rich responsive web application to track the live location of field workers.
-      - Translated the design team's UX wireframes into interactive features, using HTML/CSS and ReactJS.
-    highlightHeadings:
-      - Metro ticketing platform
-      - Field workforce tracking
-      - Responsive web development
+      - heading: Metro ticketing platform
+        text: Developed a metro ticket booking system, using ReactJS and MongoDB, along with RESTful APIs developed in Java.
+      - heading: Field workforce tracking
+        text: Designed and developed a feature-rich responsive web application to track the live location of field workers.
+      - heading: Responsive web development
+        text: Translated the design team's UX wireframes into interactive features, using HTML/CSS and ReactJS.
 
 
 skills:
@@ -150,28 +168,4 @@ volunteering:
     organization: Government Model Engineering College
     dates: Oct 2019 – Nov 2019
     location: India
-    detail: Organised and ran DEFUSE, a digital electronics event at Excel 2019, managing 100 teams through five technical rounds.
-    url: https://2019.excelmec.org/#/competitions/defuse
-
-# Controls the single descending experience and education timeline below.
-journey:
-  - kind: experience
-    index: 0
-  - kind: experience
-    index: 1
-  - kind: experience
-    index: 2
-  - kind: experience
-    index: 3
-  - kind: experience
-    index: 4
-  - kind: chapter
-    anchor: education
-    eyebrow: The foundations
-    title: Education
-  - kind: education
-    index: 0
-  - kind: education
-    index: 1
-  - kind: education
-    index: 2
+    detail: Organised and ran [DEFUSE](https://2019.excelmec.org/#/competitions/defuse), a digital electronics event at Excel 2019, managing 100 teams through five technical rounds.

@@ -25,3 +25,6 @@ resources/_gen/
 .env
 .env.*
 __pycache__/
+
+# Hugo generates editor mappings during JavaScript bundling.
+/assets/jsconfig.json

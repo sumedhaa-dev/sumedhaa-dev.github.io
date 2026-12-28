@@ -12,10 +12,10 @@ Use Python 3.9+, Swift command line tools and Hugo Extended with WebP support.
 From the repository root, run
 
 ```sh
-python3 scripts/import_photo.py "$HOME/Pictures/Portfolio Originals/Dance/performance.jpg" dance stage-portrait
+python3 scripts/privacy/import_photo.py "$HOME/Pictures/Portfolio Originals/Dance/performance.jpg" dance stage-portrait
 ```
 
-Choose dance, travel, home, newsletter or story and a new lowercase hyphenated slug.
+Choose dance, travel, home, newsletter, story or resume and a new lowercase hyphenated slug.
 The importer writes a single reviewed-size WebP under assets/images. Inspect it
 before staging. Importing does not insert a photo into a page. Use the resource
 pattern in layouts/dance/list.html with descriptive alt text. The optional
@@ -30,8 +30,8 @@ the check into those hooks instead of replacing them.
 
 ```sh
 git config --local core.hooksPath .githooks
-python3 scripts/test_photo_guard.py
-python3 scripts/photo_guard.py index
+python3 -m unittest discover -s tests -p test_photo_guard.py
+python3 scripts/privacy/photo_guard.py index
 ```
 
 Review staged filenames and content before committing. The guard checks common

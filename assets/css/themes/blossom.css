@@ -1,0 +1,69 @@
+:root {
+  --blossom-accent:#a85568;
+}
+
+.eyebrow {
+  color:var(--blossom-accent);
+}
+
+.text-link {
+  color:var(--blossom-accent);
+  border-color:#dfb3bb;
+}
+
+a:hover,.nav-links>a:hover {
+  color:var(--blossom-accent);
+}
+
+.writing-card {
+  background:#fff8f8;
+  border-color:#efdadd;
+}
+
+.writing-card:nth-child(2n) {
+  background:#faf5fb;
+  border-color:#e8ddec;
+}
+
+.writing-card:hover {
+  border-color:#d897a2;
+}
+
+.pill-link {
+  background:#8f5360;
+}
+
+.pill-link:hover {
+  background:#74434e;
+}
+
+.dark {
+  --blossom-accent:#e4a3af;
+}
+
+.dark .eyebrow {
+  color:#d7a0aa;
+}
+
+.dark .text-link,.dark .nav-links>a:hover {
+  color:#efb2bd;
+  border-color:#8b665a;
+}
+
+.dark .writing-card {
+  background:#3a302d;
+  border-color:#59463f;
+}
+
+.dark .writing-card:nth-child(2n) {
+  background:#362e38;
+  border-color:#534654;
+}
+
+.dark .pill-link {
+  background:#774650;
+}
+
+.dark .pill-link:hover {
+  background:#95616d;
+}

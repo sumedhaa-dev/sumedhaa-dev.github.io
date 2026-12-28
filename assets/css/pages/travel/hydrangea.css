@@ -1,0 +1,174 @@
+.travel-page {
+  position:relative;
+}
+
+.travel-page>.section-heading,.travel-page>.travel-category-nav,.travel-page>.travel-category {
+  position:relative;
+  z-index:1;
+}
+
+.travel-page .writing-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:28px;
+}
+
+.travel-page .writing-card {
+  min-height:220px;
+  padding:34px;
+}
+
+.travel-page .travel-category {
+  margin-bottom:100px;
+}
+
+@media(max-width:900px) {
+  .travel-page .writing-card {
+    padding:26px;
+  }
+
+}
+
+@media(max-width:640px) {
+
+  .travel-page .writing-grid {
+    grid-template-columns:minmax(0,1fr);
+    gap:18px;
+  }
+
+  .travel-page .writing-card {
+    min-height:185px;
+    padding:24px;
+  }
+
+  .travel-page .travel-category {
+    margin-bottom:64px;
+  }
+
+}
+
+/* Lilac hydrangea illustrations in travel-card corners. */
+.travel-page .writing-card {
+  position:relative;
+  overflow:visible;
+}
+
+.travel-page .writing-card>:not(.hydrangea-corner) {
+  position:relative;
+  z-index:1;
+}
+
+.hydrangea-corner {
+  position:absolute;
+  z-index:0;
+  width:82px;
+  height:74px;
+  right:-12px;
+  bottom:-12px;
+  opacity:.3;
+  pointer-events:none;
+  transform-origin:80% 80%;
+  transition:opacity .35s ease,transform .35s ease,filter .35s ease;
+  animation:hydrangea-sway 7s ease-in-out infinite alternate;
+}
+
+@keyframes hydrangea-sway {
+  from {
+    rotate:-.7deg;
+  }
+
+  to {
+    rotate:.7deg;
+  }
+}
+
+.hydrangea-stem {
+  stroke:#988b80;
+  stroke-width:.65;
+  stroke-linecap:round;
+}
+
+.hydrangea-leaf {
+  fill:#aeb58d;
+  stroke:#89936d;
+  stroke-width:.35;
+}
+
+.hydrangea-floret-light {
+  fill:#d7c4ed;
+  stroke:#b89ed8;
+  stroke-width:.2;
+}
+
+.hydrangea-floret-mid {
+  fill:#c5a9e2;
+  stroke:#a787ce;
+  stroke-width:.2;
+}
+
+.hydrangea-floret-deep {
+  fill:#ad8bce;
+  stroke:#9270b7;
+  stroke-width:.2;
+}
+
+.hydrangea-center {
+  fill:#f6edf7;
+  stroke:none;
+}
+
+.travel-page .writing-card:is(:hover,:focus-visible) .hydrangea-corner {
+  opacity:.48;
+  filter:saturate(1.2);
+  transform:translate(-2px,-2px) scale(1.05);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .hydrangea-corner {
+    animation:none;
+  }
+}
+
+.dark .hydrangea-stem {
+  stroke:#8c806f;
+}
+
+.dark .hydrangea-leaf {
+  fill:#727d67;
+  stroke:#869074;
+}
+
+.dark .hydrangea-floret-light {
+  fill:#9689b4;
+  stroke:#b4a5ce;
+}
+
+.dark .hydrangea-floret-mid {
+  fill:#8476a7;
+  stroke:#a99ac6;
+}
+
+.dark .hydrangea-floret-deep {
+  fill:#716390;
+  stroke:#9888b5;
+}
+
+.dark .hydrangea-center {
+  fill:#e0d4e2;
+}
+
+@media(max-width:640px) {
+  .hydrangea-corner {
+    width:64px;
+    height:58px;
+    right:-8px;
+    bottom:-8px;
+    opacity:.23;
+  }
+
+}
+
+@media(max-width:640px) {
+  .dark .hydrangea-corner {
+    opacity:.2;
+  }
+}

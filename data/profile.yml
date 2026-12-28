@@ -2,8 +2,17 @@ name: Sumedhaa
 email: sumedhaa.mec@gmail.com
 socials:
   - label: LinkedIn
+    show_on_home: true
     url: https://www.linkedin.com/in/sumedhaa/
   - label: GitHub
     url: https://github.com/sumedhaa-dev
   - label: X
     url: https://x.com/Sumedhaa1
+
+malayalam: സുമേധ
+reading: Approximately soo-MAY-dhaa
+ipa: /sʊˈmeːd̪ʱɑː/
+origin: From Sanskrit
+roots:
+  - {script: सु, reading: su, meaning: good}
+  - {script: मेधा, reading: medhā, meaning: wisdom}

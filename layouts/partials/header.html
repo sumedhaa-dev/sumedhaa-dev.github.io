@@ -1,15 +1,12 @@
 {{ if not .IsHome }}
+<a class="skip-link" href="#main-content">{{ i18n "skip" }}</a>
 <header class="portfolio-header">
-  <nav class="portfolio-nav" aria-label="Main navigation">
-    <a class="wordmark" href="{{ "/" | relURL }}" aria-label="Home"><span lang="ml">സ</span></a>
+  <nav class="portfolio-nav" aria-label="{{ i18n "nav" }}">
+    {{ partial "navigation/home.html" . }}
     <div class="nav-links">
-      {{ range .Site.Data.navigation.main }}
-      {{ if not (and (eq $.Section "story") (eq .url "/newsletter/")) }}
-      <a href="{{ .url | relURL }}">{{ .label }}</a>
-      {{ end }}
-      {{ end }}
+      {{ partial "navigation/links.html" . }}
     </div>
-    {{ partial "scene-button.html" . }}
+    {{ partial "components/scene-button.html" . }}
   </nav>
 </header>
 {{ end }}

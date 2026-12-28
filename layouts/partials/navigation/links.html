@@ -1,0 +1,5 @@
+{{ range (partialCached "site-data.html" .).navigation.main }}
+  {{ if not (in (.hide_on | default slice) $.Section) }}
+    <a href="{{ .url | relURL }}"{{ if eq $.RelPermalink (.url | relURL) }} aria-current="page"{{ end }}>{{ .label }}</a>
+  {{ end }}
+{{ end }}

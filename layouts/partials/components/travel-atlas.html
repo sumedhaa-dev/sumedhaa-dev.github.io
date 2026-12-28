@@ -1,0 +1,70 @@
+{{ $atlas := (partialCached "site-data.html" .).travel.map }}
+<section class="travel-atlas" aria-label="{{ i18n "places" }}">
+  <div class="travel-atlas-layout{{ if not $atlas.places }} travel-atlas-layout--empty{{ end }}">
+    <div class="travel-atlas-map-wrap">
+      <svg class="travel-atlas-map" viewBox="0 0 1000 500" role="group" aria-label="{{ i18n "mapLabel" }}">
+        <image class="travel-atlas-map-base" href="{{ "images/travel-atlas-dots.svg" | relURL }}" x="0" y="0" width="1000" height="500" preserveAspectRatio="none" aria-hidden="true"/>
+        {{ range $index, $place := $atlas.places }}
+          {{ if $place.url }}<a class="travel-atlas-map-link" href="{{ $place.url | relURL }}" data-place-index="{{ $index }}" aria-label="{{ i18n "readAbout" }} {{ $place.name }}">{{ end }}
+        <circle class="travel-atlas-visited-dot" data-place-index="{{ $index }}" data-label="{{ $place.name }}, {{ $place.country }}" data-latitude="{{ $place.latitude }}" data-longitude="{{ $place.longitude }}" r="1.55" {{ if $place.url }}aria-hidden="true"{{ else }}tabindex="0" role="img" aria-label="{{ $place.name }}, {{ $place.country }}"{{ end }}/>
+          {{ if $place.url }}</a>{{ end }}
+        {{ end }}
+      </svg>
+      <span class="travel-atlas-tooltip" role="status" aria-hidden="true"></span>
+    </div>
+
+    {{ if not $atlas.places }}
+    <p class="travel-atlas-empty-note">{{ i18n "emptyMap" }}</p>
+    {{ end }}
+  </div>
+  {{ with $atlas.places }}
+  <p class="travel-atlas-caption"><span aria-hidden="true"></span> {{ i18n "visited" }}</p>
+  <div class="travel-atlas-directory-wrap">
+    <button class="travel-atlas-toggle" data-hide="{{ i18n "hideDestinations" }}" type="button" aria-expanded="false" aria-controls="travel-atlas-destinations">
+      <span>{{ i18n "destinations" }}</span><span class="travel-atlas-toggle-mark" aria-hidden="true">＋</span>
+    </button>
+    <div class="travel-atlas-directory" id="travel-atlas-destinations" hidden>
+      {{ range $region := $atlas.regions }}
+        {{ $places := where $atlas.places "region" $region }}
+        {{ if and $places (ne $region "India") }}
+      <section class="travel-atlas-group">
+        <h3>{{ $region }}<span>{{ len $places }}</span></h3>
+        <p>
+          {{ $shown := 0 }}
+          {{ range $index, $place := $atlas.places }}
+            {{ if eq $place.region $region }}{{ if gt $shown 0 }}, {{ end }}{{ if $place.url }}<a href="{{ $place.url | relURL }}" data-place-index="{{ $index }}">{{ $place.name }}</a>{{ else }}<span class="travel-atlas-place" data-place-index="{{ $index }}" tabindex="0">{{ $place.name }}</span>{{ end }}{{ $shown = add $shown 1 }}{{ end }}
+          {{ end }}
+        </p>
+      </section>
+        {{ end }}
+      {{ end }}
+      {{ $india := where $atlas.places "region" "India" }}
+      {{ if $india }}
+      <section class="travel-atlas-country-group" aria-labelledby="travel-atlas-india-heading">
+        <h3 id="travel-atlas-india-heading">{{ i18n "india" }}<span>{{ len $india }}</span></h3>
+        <p class="travel-atlas-india-places">
+          {{ $stateCount := 0 }}
+          {{ range $state := $atlas.indian_states }}
+            {{ $places := where $atlas.places "state" $state }}
+            {{ if $places }}
+          {{ if gt $stateCount 0 }}; {{ end }}<span class="travel-atlas-state">
+            <strong>{{ $state }}</strong> <span>(
+              {{ $shown := 0 }}
+              {{ range $index, $place := $atlas.places }}
+                {{ if eq $place.state $state }}{{ if gt $shown 0 }}, {{ end }}{{ if $place.url }}<a href="{{ $place.url | relURL }}" data-place-index="{{ $index }}">{{ $place.name }}</a>{{ else }}<span class="travel-atlas-place" data-place-index="{{ $index }}" tabindex="0">{{ $place.name }}</span>{{ end }}{{ $shown = add $shown 1 }}{{ end }}
+              {{ end }}
+            )</span>
+          </span>{{ $stateCount = add $stateCount 1 }}
+            {{ end }}
+          {{ end }}
+        </p>
+      </section>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+</section>
+
+{{ if $atlas.places }}
+{{ partial "components/script.html" "js/travel.js" }}
+{{ end }}

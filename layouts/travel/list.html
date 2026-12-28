@@ -1,16 +1,16 @@
 {{ define "main" }}
 <div class="portfolio-shell section-page travel-page">
   <header class="section-heading page-heading">
-    <p class="eyebrow">Journeys &amp; Field Notes</p>
+    <p class="eyebrow">{{ .Params.eyebrow }}</p>
     <h1>{{ .Title }}</h1>
     <p class="page-intro">{{ .Description }}</p>
   </header>
 
-  {{ partial "travel-atlas.html" . }}
+  {{ partial "components/travel-atlas.html" . }}
 
   {{ $posts := .RegularPages.ByWeight }}
-  {{ $categories := .Site.Data.travel.categories }}
-  <nav class="travel-category-nav" aria-label="Travel categories">
+  {{ $categories := (partialCached "site-data.html" .).travel.categories }}
+  <nav class="travel-category-nav" aria-label="{{ i18n "travelCategories" }}">
     {{ range $categories }}<a href="#{{ .slug }}">{{ .title }}</a>{{ end }}
   </nav>
 
@@ -26,18 +26,18 @@
     <div class="writing-grid travel-post-grid">
       {{ range $categoryPosts }}
       <a class="writing-card" href="{{ .RelPermalink }}">
-        {{ partial "hydrangea-edge.html" . }}
+        {{ partial "illustrations/hydrangea-edge.html" . }}
         <h3>{{ .Title }}</h3>
         <p>{{ .Summary | plainify | truncate 180 }}</p>
-        <span class="text-link">Read the story →</span>
+        <span class="text-link">{{ i18n "readStory" }} →</span>
       </a>
       {{ end }}
     </div>
     {{ else }}
-    <p class="travel-empty">Stories from this part of the world will appear here soon.</p>
+    <p class="travel-empty">{{ i18n "travelEmpty" }}</p>
     {{ end }}
   </section>
   {{ end }}
-  {{ partial "page-neighbors.html" . }}
+  {{ partial "navigation/page-neighbors.html" . }}
 </div>
 {{ end }}

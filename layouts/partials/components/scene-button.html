@@ -1,0 +1,11 @@
+<button class="harbour-cycle" type="button" aria-label="{{ i18n "theme" }}" hidden>
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true">
+    <g class="sun-symbol"><path d="M2 18h20M5 21h14M6 18a6 6 0 0 1 12 0M2 12l2 1M22 12l-2 1M5 7l1.5 1.5M19 7l-1.5 1.5M12 2v7"/><path class="dawn-arrow" d="M9 5l3-3 3 3"/><path class="dusk-arrow" d="M9 6l3 3 3-3"/></g>
+    <path class="moon-symbol" d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/>
+  </svg>
+</button>
+{{/* Set the initial theme before the browser paints the page. */}}
+{{ $labels := dict "scene" (i18n "sceneLabel") "moon" (i18n "moonLabel") "automatic" (i18n "automatic") }}
+{{ $params := dict "settings" (partialCached "site-data.html" .).scenes "labels" $labels }}
+{{ $script := resources.Get "js/scene.js" | js.Build (dict "params" $params "minify" true) }}
+<script>{{ $script.Content | safeJS }}</script>

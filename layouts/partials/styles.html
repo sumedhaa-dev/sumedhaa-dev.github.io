@@ -1,0 +1,38 @@
+{{/* Keep cascade order explicit when adding or moving a stylesheet. */}}
+{{ $order := slice
+  "foundation/tokens"
+  "foundation/reset"
+  "pages/404"
+  "foundation/accessibility"
+  "components/glass"
+  "components/identity"
+  "pages/home/journey"
+  "pages/newsletter"
+  "foundation/base"
+  "components/navigation"
+  "components/articles"
+  "pages/resume/layout"
+  "pages/resume/timeline"
+  "pages/travel/categories"
+  "pages/story/layout"
+  "themes/blossom"
+  "pages/travel/hydrangea"
+  "foundation/wrapping"
+  "pages/resume/typography"
+  "pages/resume/branch"
+  "pages/resume/canopy"
+  "pages/travel/atlas"
+  "pages/story/editorial"
+  "components/neighbors"
+  "pages/home/harbour"
+  "pages/resume/backwaters"
+  "themes/scenes"
+  "foundation/typography"
+  "pages/dance"
+}}
+{{ $styles := slice }}
+{{ range $order }}
+  {{ $styles = $styles | append (resources.Get (printf "css/%s.css" .)) }}
+{{ end }}
+{{ $stylesheet := $styles | resources.Concat "assets/css/stylesheet.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $stylesheet.RelPermalink }}" integrity="{{ $stylesheet.Data.Integrity }}" crossorigin="anonymous">

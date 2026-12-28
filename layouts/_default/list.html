@@ -1,11 +1,11 @@
 {{ define "main" }}
 <div class="portfolio-shell section-page">
   <header class="section-heading page-heading">
-    <p class="eyebrow">A Chapter</p>
+    <p class="eyebrow">{{ i18n "chapter" }}</p>
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="page-intro">{{ . }}</p>{{ end }}
   </header>
   <div class="page-prose">{{ .Content }}</div>
-  {{ partial "page-neighbors.html" . }}
+  {{ partial "navigation/page-neighbors.html" . }}
 </div>
 {{ end }}

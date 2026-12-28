@@ -1,5 +1,6 @@
 ---
 title: Between Things
+monogram: bt.
 description: Notes on engineering, dance, travel, and the curious things in between.
 hideFooter: true
 publication: https://sumedhaa.substack.com

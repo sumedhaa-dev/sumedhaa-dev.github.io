@@ -1,0 +1,12 @@
+# Local clock hours in decimal form. Manual selection uses fixed lighting.
+dawn: 5.6
+goldenHour: 15.75
+dusk: 18.4
+presets: { sunrise: 6.6, sunset: 17.8, night: 22 }
+refreshMs: 10000
+transitionMs: { short: 1800, long: 2200 }
+ferrySeconds: 160
+dolphins:
+  firstDelay: 2
+  interval: 45
+  variation: 45

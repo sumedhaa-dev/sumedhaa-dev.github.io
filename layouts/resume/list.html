@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $resume := .Site.Data.resume }}
+{{ $resume := (partialCached "site-data.html" .).resume }}
 {{ $backwaters := resources.Get "images/resume/kochi-backwaters.webp" | fingerprint }}
 {{ $night := resources.Get "images/resume/kochi-night.webp" | fingerprint }}
 <div class="resume-backwaters" aria-hidden="true" style="--landscape:url('{{ $backwaters.RelPermalink }}')">
@@ -7,69 +7,47 @@
 </div>
 <article class="portfolio-shell section-page resume-page">
   <div class="resume-canopy-slot" aria-hidden="true">
-    {{ partial "resume-canopy.html" . }}
+    {{ partial "illustrations/resume-canopy.html" . }}
   </div>
   <header class="resume-header">
-    <p class="eyebrow">Work &amp; learning</p>
+    <p class="eyebrow">{{ $resume.eyebrow }}</p>
     <h1>{{ .Title }}</h1>
     <p class="resume-lead">{{ .Description }}</p>
-    {{ with .Params.pdf }}
-    <a class="pill-link resume-download" href="{{ . }}" target="_blank" rel="noopener noreferrer">Download résumé <span aria-hidden="true">↗</span></a>
-    {{ end }}
+    {{ partial "components/resume-link.html" (dict "direct" false) }}
   </header>
 
-  <nav class="resume-section-nav" aria-label="Résumé sections">
-    <a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a>
-    <a href="#certifications">Certifications</a><a href="#recognition">Recognition</a><a href="#volunteering">Volunteering</a>
+  <nav class="resume-section-nav" aria-label="{{ i18n "resumeSections" }}">
+    {{ range $resume.sections }}
+      <a href="#{{ .id }}">{{ .label }}</a>
+    {{ end }}
   </nav>
 
   <div class="resume-content">
     <section class="resume-section" id="experience" aria-labelledby="experience-heading">
-      <header class="resume-section-heading"><p class="eyebrow">The work</p><h2 id="experience-heading">Experience</h2><p>A path through data, cloud infrastructure, and tools for working with information.</p></header>
+      {{ partial "components/resume-heading.html" "experience" }}
       <div class="resume-timeline resume-journey-timeline" data-resume-timeline>
         <span class="resume-traveling-bloom" aria-hidden="true">
-          <svg viewBox="-14 -14 28 28" focusable="false">{{ partial "sakura-mark.html" dict }}</svg>
+          <svg viewBox="-14 -14 28 28" focusable="false">{{ partial "illustrations/sakura-mark.html" dict }}</svg>
+          {{ range seq 5 }}
           <span class="resume-burst-petal" aria-hidden="true"><svg viewBox="-6 -14 12 14"><use href="#resume-falling-petal"/></svg></span>
-          <span class="resume-burst-petal" aria-hidden="true"><svg viewBox="-6 -14 12 14"><use href="#resume-falling-petal"/></svg></span>
-          <span class="resume-burst-petal" aria-hidden="true"><svg viewBox="-6 -14 12 14"><use href="#resume-falling-petal"/></svg></span>
-          <span class="resume-burst-petal" aria-hidden="true"><svg viewBox="-6 -14 12 14"><use href="#resume-falling-petal"/></svg></span>
-          <span class="resume-burst-petal" aria-hidden="true"><svg viewBox="-6 -14 12 14"><use href="#resume-falling-petal"/></svg></span>
+          {{ end }}
         </span>
-        {{ range $resume.journey }}
-          {{ if eq .kind "chapter" }}
-        <header class="resume-timeline-chapter resume-section-heading" id="{{ .anchor }}">
-          <p class="eyebrow">{{ .eyebrow }}</p><h2>{{ .title }}</h2>
-        </header>
-          {{ else }}
-            {{ $entry := index (index $resume .kind) .index }}
-        <article class="resume-timeline-item resume-timeline-item--{{ .kind }}">
-          <div class="resume-timeline-date">
-            {{ if eq .kind "experience" }}<time>{{ $entry.dates }}</time><span>{{ $entry.location }}</span>
-            {{ else }}<time>{{ $entry.year }}</time><span>{{ $entry.location }}</span>{{ end }}
-          </div>
-          <div class="resume-timeline-marker" aria-hidden="true"></div>
-          {{ if eq .kind "experience" }}
-          <div class="resume-role-card">
-            <p class="resume-company">{{ $entry.company }}</p><h3><button type="button" class="role-toggle" aria-expanded="false" aria-controls="role-{{ .index }}">{{ $entry.role }}</button></h3>
-            <p class="resume-role-mobile-date">{{ $entry.dates }} · {{ $entry.location }}</p>
-            <div class="role-details" id="role-{{ .index }}"><div><ul>{{ range $pointIndex, $point := $entry.highlights }}<li><strong class="resume-highlight-heading">{{ index $entry.highlightHeadings $pointIndex }}</strong><span class="resume-highlight-text">{{ $point }}</span></li>{{ end }}</ul></div></div>
-          </div>
-          {{ else }}
-          <div class="resume-role-card resume-education-card">
-            <p class="resume-card-kicker">{{ $entry.qualification }}</p><h3>{{ $entry.institution }}</h3>
-            <p class="resume-role-mobile-date">{{ $entry.year }} · {{ $entry.location }}</p>
-            <p class="resume-card-detail">{{ $entry.detail }}</p>
-            {{ with $entry.coursework }}<details class="resume-coursework"><summary>Relevant coursework</summary><p>{{ . }}</p></details>{{ end }}
-          </div>
-          {{ end }}
-        </article>
-          {{ end }}
+        {{ range $index, $role := $resume.experience }}
+          {{ partial "components/timeline-entry.html" (dict "entry" $role "kind" "experience" "index" $index) }}
+        {{ end }}
+        {{ with index (where $resume.sections "id" "education") 0 }}
+          <header class="resume-timeline-chapter resume-section-heading" id="{{ .id }}">
+            <p class="eyebrow">{{ .eyebrow }}</p><h2>{{ .label }}</h2>
+          </header>
+        {{ end }}
+        {{ range $resume.education }}
+          {{ partial "components/timeline-entry.html" (dict "entry" . "kind" "education") }}
         {{ end }}
       </div>
     </section>
 
     <section class="resume-section" id="skills" aria-labelledby="skills-heading">
-      <header class="resume-section-heading"><p class="eyebrow">The toolkit</p><h2 id="skills-heading">Technical skills</h2></header>
+      {{ partial "components/resume-heading.html" "skills" }}
       <dl class="resume-skill-list">
         {{ range $resume.skills }}
         <div class="resume-skill-row"><dt>{{ .name }}</dt><dd>{{ delimit .items ", " }}</dd></div>
@@ -78,14 +56,14 @@
     </section>
 
     <section class="resume-section" id="certifications" aria-labelledby="certifications-heading">
-      <header class="resume-section-heading"><p class="eyebrow">Continuing to learn</p><h2 id="certifications-heading">Certifications</h2></header>
+      {{ partial "components/resume-heading.html" "certifications" }}
       <ul class="resume-cert-list">
         {{ range $resume.certifications }}<li><span>{{ .name }}</span><time>{{ .date }}</time></li>{{ end }}
       </ul>
     </section>
 
     <section class="resume-section" id="recognition" aria-labelledby="recognition-heading">
-      <header class="resume-section-heading"><p class="eyebrow">Milestones</p><h2 id="recognition-heading">Recognition</h2></header>
+      {{ partial "components/resume-heading.html" "recognition" }}
       <ol class="resume-recognition-list">
         {{ range $resume.recognition }}
         <li class="resume-recognition-row">
@@ -97,15 +75,23 @@
     </section>
 
     <section class="resume-section" id="volunteering" aria-labelledby="volunteering-heading">
-      <header class="resume-section-heading"><p class="eyebrow">Community</p><h2 id="volunteering-heading">Volunteering</h2></header>
+      {{ partial "components/resume-heading.html" "volunteering" }}
       <div class="resume-volunteer-list">
         {{ range $resume.volunteering }}
-        <article class="resume-volunteer-card"><div class="resume-card-topline"><p>{{ .organization }} · {{ .location }}</p><time>{{ .dates }}</time></div><h3>{{ .role }}</h3><p>{{ if .url }}{{ .detail | replaceRE "DEFUSE" (printf "[DEFUSE](%s)" .url) | markdownify }}{{ else }}{{ .detail }}{{ end }}</p></article>
+        <article class="resume-volunteer-card">
+          <div class="resume-card-topline">
+            <p>{{ .organization }} · {{ .location }}</p>
+            <time>{{ .dates }}</time>
+          </div>
+          <h3>{{ .role }}</h3>
+          <p>{{ .detail | markdownify }}</p>
+        </article>
         {{ end }}
       </div>
     </section>
   </div>
-  {{ partial "page-neighbors.html" . }}
+  {{ partial "navigation/page-neighbors.html" . }}
 </article>
+{{ partial "components/script.html" "js/resume.js" }}
 {{ partial "journey-scripts.html" . }}
 {{ end }}

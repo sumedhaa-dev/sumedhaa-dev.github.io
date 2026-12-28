@@ -1,0 +1,37 @@
+{{ $entry := .entry }}
+{{ $date := $entry.dates | default $entry.year }}
+<article class="resume-timeline-item resume-timeline-item--{{ .kind }}">
+  <div class="resume-timeline-date">
+    <time>{{ $date }}</time><span>{{ $entry.location }}</span>
+  </div>
+  <div class="resume-timeline-marker" aria-hidden="true"></div>
+  {{ if eq .kind "experience" }}
+    <div class="resume-role-card">
+      <p class="resume-company">{{ $entry.company }}</p>
+      <h3>
+        <button type="button" class="role-toggle" aria-expanded="false" aria-controls="role-{{ .index }}">{{ $entry.role }}</button>
+      </h3>
+      <p class="resume-role-mobile-date">{{ $date }} · {{ $entry.location }}</p>
+      <div class="role-details" id="role-{{ .index }}">
+        <div><ul>
+          {{ range $entry.highlights }}
+            <li>
+              <strong class="resume-highlight-heading">{{ .heading }}</strong>
+              <span class="resume-highlight-text">{{ .text }}</span>
+            </li>
+          {{ end }}
+        </ul></div>
+      </div>
+    </div>
+  {{ else }}
+    <div class="resume-role-card resume-education-card">
+      <p class="resume-card-kicker">{{ $entry.qualification }}</p>
+      <h3>{{ $entry.institution }}</h3>
+      <p class="resume-role-mobile-date">{{ $date }} · {{ $entry.location }}</p>
+      <p class="resume-card-detail">{{ $entry.detail }}</p>
+      {{ with $entry.coursework }}
+        <details class="resume-coursework"><summary>{{ i18n "coursework" }}</summary><p>{{ . }}</p></details>
+      {{ end }}
+    </div>
+  {{ end }}
+</article>

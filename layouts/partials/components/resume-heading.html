@@ -1,0 +1,10 @@
+{{ $sections := (partialCached "site-data.html" .).resume.sections }}
+{{ with index (where $sections "id" .) 0 }}
+<header class="resume-section-heading">
+  <p class="eyebrow">{{ .eyebrow }}</p>
+  <h2 id="{{ .id }}-heading">{{ .title | default .label }}</h2>
+  {{ with .description }}<p>{{ . }}</p>{{ end }}
+</header>
+{{ else }}
+  {{ errorf "Missing résumé section %q" . }}
+{{ end }}

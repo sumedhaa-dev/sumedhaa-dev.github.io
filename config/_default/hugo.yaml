@@ -1,0 +1,22 @@
+baseURL: https://sumedhaa-dev.github.io/
+title: Sumedhaa
+
+disableKinds: [taxonomy, term]
+enableRobotsTXT: true
+enableEmoji: true
+
+minify:
+  disableXML: true
+
+# Publish only the site fonts, vector artwork, icons and vendored scripts.
+module:
+  mounts:
+    - source: static/fonts
+      target: static/fonts
+      files: ['*.woff2', '*.txt']
+    - source: static/images
+      target: static/images
+      files: ['*.svg', '*.ico']
+    - source: static/js
+      target: static/js
+      files: ['vendor/*.js']

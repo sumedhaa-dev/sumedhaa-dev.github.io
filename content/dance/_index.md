@@ -1,4 +1,6 @@
 ---
+eyebrow: Dance
+portrait_alt: Sumedhaa in a red and green Bharatanatyam costume, one arm arched above her head
 title: Bharatanatyam
 description: A glimpse of Sumedhaa’s Bharatanatyam practice and performances.
 ---

@@ -1,4 +1,4 @@
-{{- $author := (.Params.author | default .Site.Data.profile.name) -}}
+{{- $author := (.Params.author | default (partialCached "site-data.html" .).profile.name) -}}
 {{- $authorType := printf "%T" $author -}}
 {{- if or (eq $authorType "[]string") (eq $authorType "[]interface {}") -}}
 {{- delimit $author ", " -}}
