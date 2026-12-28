@@ -6,7 +6,6 @@
 }
 
 .harbour .portfolio-header {
-  margin-inline:calc(-1 * var(--gutter));
   margin-bottom:calc(-1 * var(--nav-bottom));
 }
 

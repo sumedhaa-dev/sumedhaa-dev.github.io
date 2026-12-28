@@ -38,6 +38,7 @@ async function visit(path) {
   frame.src = path
   await loaded
   const doc = frame.contentDocument
+  await doc.fonts.load('400 16px Outfit')
   await doc.fonts.ready
   check(doc.querySelector('h1'), 'Missing heading')
   check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth + 1, 'Overflow')
@@ -105,7 +106,8 @@ async function testWidth(width) {
 
   for (const path of ['/story/', '/resume/', '/dance/', '/travel/', '/newsletter/']) {
     const doc = await visit(path)
-    check(navigation(doc) === menu, 'Navigation links or dimensions differ')
+    const actual = navigation(doc)
+    check(actual === menu, 'Navbar mismatch: ' + actual + ' vs ' + menu)
     check(doc.querySelector('.nav-links [aria-current="page"]')?.pathname === path, 'Active link')
     check(doc.body.dataset.scene === 'night', 'Lost theme preference')
     const skip = doc.querySelector('.skip-link')
