@@ -13,4 +13,3 @@ main:
     summary: Places, stories and little moments
   - label: Newsletter
     url: /newsletter/
-    hide_on: [story]

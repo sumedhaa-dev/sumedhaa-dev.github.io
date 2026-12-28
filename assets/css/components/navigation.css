@@ -1,39 +1,81 @@
-/* Header, navigation, and footer. */
 .portfolio-header {
-  max-width:1200px;
-  margin:0 auto;
-  padding:30px var(--pad);
+  --nav-bottom:24px;
   position:relative;
   z-index:3;
+  padding:20px 5.4vw var(--nav-bottom);
+}
+
+.harbour .portfolio-header {
+  margin-inline:calc(-1 * var(--gutter));
+  margin-bottom:calc(-1 * var(--nav-bottom));
 }
 
 .portfolio-nav {
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:24px;
+  gap:32px;
 }
 
 .wordmark {
-  font:600 27px 'Cormorant Garamond',serif;
-  letter-spacing:.04em;
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  margin-right:auto;
+  cursor:pointer;
+  font-size:36px;
   text-decoration:none;
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .wordmark svg { transition:color .18s ease; }
+}
+
+.wordmark:is(:hover,:focus-visible) svg { color:var(--accent); }
+.harbour .wordmark { --accent:#ffc866; }
+.harbour-dark-ink .wordmark { --accent:#893c20; }
 
 .nav-links {
   display:flex;
   align-items:center;
-  gap:clamp(16px,3vw,40px);
-  font-size:14px;
-  color:#62584f;
+  gap:32px;
+  font:400 16px/1.45 var(--reading);
 }
 
-.nav-links>a {
+.nav-links a {
+  padding-block:8px;
   text-decoration:none;
 }
 
-.nav-links>a:hover {
-  color:#a56e62;
+.portfolio-nav .nav-links a:is(:hover,:focus-visible,[aria-current]) {
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:6px;
+}
+
+.harbour-cycle { cursor:pointer; color:inherit; width:44px; height:44px; padding:9px; }
+.harbour-cycle svg { display:block; }
+.harbour-cycle:hover { background:#ffffff29; border-radius:50%; }
+[data-scene]:not([data-scene=night]) .moon-symbol,
+[data-scene=night] .sun-symbol,
+[data-scene=sunrise] .dusk-arrow,
+[data-scene=sunset] .dawn-arrow { display:none; }
+
+@media(max-width:680px) {
+  .portfolio-header { --nav-bottom:16px; padding-top:10px; }
+  .wordmark { font-size:32px; }
+  .portfolio-nav { flex-wrap:wrap; gap:2px; }
+  .nav-links {
+    order:3;
+    width:100%;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:4px;
+    font-size:14px;
+  }
+}
+
+@media(max-width:360px) {
+  .nav-links { font-size:12px; }
 }
 
 .portfolio-footer {

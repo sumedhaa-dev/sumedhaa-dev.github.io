@@ -11,7 +11,7 @@ python3 scripts/verify.py --browser # Run the same checks as CI
 
 - `data/profile.yml` — name, Malayalam spelling, pronunciation, etymology, email and social links. Set `show_on_home` on a social link to include it in the last chapter.
 - `data/home.yml` — homepage introduction and career chapters.
-- `data/navigation.yml` — navigation links. A `summary` includes a page in the previous/next navigation. Use `hide_on` for section-specific exclusions.
+- `data/navigation.yml` — navigation links. A `summary` includes a page in the previous/next navigation.
 - `data/travel.yml` — travel journal categories and the visited places shown on the map. Each travel post’s `travelCategory` must exactly match a category title here.
 - `data/resume.yml` — résumé roles, skills, certifications, education, recognition, and volunteering. Add each role once under `experience` in display order. Keep each highlight’s `heading` and `text` together. Education entries follow the roles.
 - `content/resume/_index.md` — résumé page title, introduction, and PDF link.

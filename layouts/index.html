@@ -17,13 +17,7 @@
       {{ $moon := resources.Get "images/home/moon.webp" | fingerprint }}
       <canvas data-moon="{{ $moon.RelPermalink }}"></canvas>
     </div>
-    <header class="harbour-header">
-      {{ partial "navigation/home.html" . }}
-      <nav aria-label="{{ i18n "nav" }}">
-        {{ partial "navigation/links.html" . }}
-      </nav>
-      {{ partial "components/scene-button.html" . }}
-    </header>
+    {{ partial "header.html" . }}
     <div class="harbour-copy">
       <div class="journey-panel is-current">
         <h1 id="harbour-name">{{ $profile.name }}</h1>

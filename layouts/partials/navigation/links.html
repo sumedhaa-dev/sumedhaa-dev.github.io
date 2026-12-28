@@ -1,5 +1,4 @@
 {{ range (partialCached "site-data.html" .).navigation.main }}
-  {{ if not (in (.hide_on | default slice) $.Section) }}
-    <a href="{{ .url | relURL }}"{{ if eq $.RelPermalink (.url | relURL) }} aria-current="page"{{ end }}>{{ .label }}</a>
-  {{ end }}
+  {{ $url := .url | relURL }}
+  <a href="{{ $url }}"{{ if eq $.RelPermalink $url }} aria-current="page"{{ else if hasPrefix $.RelPermalink $url }} aria-current="location"{{ end }}>{{ .label }}</a>
 {{ end }}

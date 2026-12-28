@@ -3,7 +3,7 @@
 <pre id="result">Running</pre>
 <iframe height="850"></iframe>
 <script type="module">
-import { getScene, twilight, transitionTo } from './lighting.js'
+import { getScene, twilight, transitionTo, daylight, blendLighting } from './lighting.js'
 import { lunarPhase } from './astronomy.js'
 
 const frame = document.querySelector('iframe')
@@ -22,6 +22,12 @@ function testLighting() {
     check(getScene(hour, settings) === expected, 'Wrong scene at ' + hour)
     check((twilight(hour, settings) >= 0.5) === (expected === 'night'), 'Sky mismatch at ' + hour)
   }
+  const morning = daylight(7, settings)
+  const sunset = daylight(17.5, settings)
+  const night = daylight(22, settings)
+  check(blendLighting(morning, sunset, 0.5).warmth === 0.5, 'Uneven sunset fade')
+  check(blendLighting(sunset, night, 0.5).sky === 0.5, 'Uneven night fade')
+  check(blendLighting(night, morning, 0.5).warmth === 0, 'Sunset leaked into dawn')
   check(transitionTo(22, 7, settings).from === 5.5, 'Night should fade into dawn')
   check(transitionTo(17, 22, settings).to === 18.5, 'Sunset should fade into night')
 }
@@ -40,10 +46,35 @@ async function visit(path) {
   return doc
 }
 
+function navigation(doc) {
+  const nav = doc.querySelector('.portfolio-nav')
+  const links = [...nav.querySelectorAll('.nav-links a')]
+  check(nav.querySelector('.wordmark') && nav.querySelector('.harbour-cycle'), 'Missing nav controls')
+  check(links.every(a => a.offsetTop === links[0].offsetTop), 'Navigation links wrap')
+  const items = [nav.parentElement, nav, nav.querySelector('.wordmark svg'), ...links, nav.querySelector('button')]
+  return items.map(item => {
+    const { x, y, width, height } = item.getBoundingClientRect()
+    return [item.pathname, x, y, width, height].join(':')
+  }).join(' ')
+}
+
 async function testWidth(width) {
   frame.width = width
   sessionStorage.setItem('harbour-scene', 'sunrise')
   const home = await visit('/')
+  const menu = navigation(home)
+  const logo = home.querySelector('.wordmark svg')
+  const logoColor = () => frame.contentWindow.getComputedStyle(logo).color
+  const restingColor = logoColor()
+  for (const item of home.querySelectorAll('.portfolio-nav a, .portfolio-nav button')) {
+    item.focus()
+    if (item.contains(logo)) check(logoColor() !== restingColor, 'Missing home link color change')
+    const style = frame.contentWindow.getComputedStyle(item)
+    check(style.textShadow === 'none' && style.filter === 'none', 'Unexpected navbar glow')
+    check(style.outlineStyle !== 'none', 'Missing focus outline')
+    check(navigation(home) === menu, 'Navbar moved on focus')
+    item.blur()
+  }
   const sky = home.querySelector('.harbour-ready')
   const button = home.querySelector('.harbour-cycle')
   const canvas = sky.querySelector('canvas')
@@ -74,6 +105,8 @@ async function testWidth(width) {
 
   for (const path of ['/story/', '/resume/', '/dance/', '/travel/', '/newsletter/']) {
     const doc = await visit(path)
+    check(navigation(doc) === menu, 'Navigation links or dimensions differ')
+    check(doc.querySelector('.nav-links [aria-current="page"]')?.pathname === path, 'Active link')
     check(doc.body.dataset.scene === 'night', 'Lost theme preference')
     const skip = doc.querySelector('.skip-link')
     skip.focus()
@@ -91,7 +124,7 @@ try {
   testLighting()
   check(lunarPhase(new Date(2024, 3, 8)).lit === 0, 'New moon')
   check(lunarPhase(new Date(2024, 3, 23)).lit > .98, 'Full moon')
-  for (const width of [390, 1440]) await testWidth(width)
+  for (const width of [320, 390, 768, 1440]) await testWidth(width)
   result.textContent = 'Passed'
 } catch (error) {
   result.textContent += ' — ' + error.message

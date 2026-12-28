@@ -1,4 +1,6 @@
-/* Carry the harbour sky into the reading pages, fading to paper below the opening. */
+/* Animate the gradient stops together with the page behind them. */
+@property --sky-top { syntax:"<color>"; inherits:true; initial-value:#f6f3e7; }
+@property --horizon { syntax:"<color>"; inherits:true; initial-value:#fff5dd; }
 body[data-scene] {
   --sky-top:#f6f3e7;
   --horizon:#fff5dd;
@@ -38,8 +40,6 @@ body#top[data-scene] {
   color:var(--content);
   min-height:100vh;
 }
-body[data-scene] .portfolio-nav { align-items:center; gap:16px; }
-body[data-scene] .nav-links { margin-left:auto; }
 body[data-scene] .harbour-cycle { flex:none; color:var(--primary); border-radius:50%; }
 body[data-scene] .harbour-cycle:hover { background:var(--border); }
 body[data-scene] :is(.nav-links,.portfolio-footer,.footer-quote p,.page-intro,.resume-lead,.story-opening-lead,.story-chapter-body,.home-role p,.home-note p) { color:var(--content); }
@@ -54,13 +54,12 @@ body[data-scene] .dance-page {
 }
 body[data-scene] .page-neighbor-nav { --neighbor-accent:var(--accent); --neighbor-rule:var(--border); }
 body[data-scene] :focus-visible { outline-color:var(--accent); }
-@media(max-width:600px) {
-  body[data-scene] .portfolio-nav { gap:8px; }
-  body[data-scene] .nav-links { gap:8px 14px; justify-content:center; margin:auto; }
-  body[data-scene] .harbour-cycle { margin-right:-8px; }
-}
 @media(prefers-reduced-motion:no-preference) {
-  body[data-scene],body[data-scene] :is(.portfolio-nav,.main,.portfolio-footer,h1,h2,h3,.eyebrow,.nav-links) {
+  body[data-scene] {
+    transition:--sky-top .95s ease-in-out, --horizon .95s ease-in-out,
+               background-color .95s ease-in-out, color .55s ease;
+  }
+  body[data-scene] :is(.portfolio-nav,.main,.portfolio-footer,h1,h2,h3,.eyebrow,.nav-links) {
     transition:background-color .45s ease,color .35s ease;
   }
 }

@@ -23,3 +23,19 @@ export function transitionTo(from, to, settings) {
   const { short, long } = settings.transitionMs
   return { from, to, duration: Math.abs(to - from) > 5 ? long : short }
 }
+
+export function daylight(hour, settings) {
+  const t = Math.min(1, Math.max(0, (hour - 13) / 4.5))
+  return { sky: twilight(hour, settings), warmth: t * t * (3 - 2 * t) }
+}
+
+// Blend only visible daylight so a hidden sunset never reappears at dawn.
+export function blendLighting(from, to, progress) {
+  const outgoing = (1 - from.sky) * (1 - progress)
+  const incoming = (1 - to.sky) * progress
+  const light = outgoing + incoming
+  return {
+    sky: 1 - light,
+    warmth: light ? (from.warmth * outgoing + to.warmth * incoming) / light : to.warmth
+  }
+}

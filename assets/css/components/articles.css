@@ -45,26 +45,6 @@
 }
 
 @media(max-width:680px) {
-  .portfolio-header {
-    padding-top:20px;
-    padding-bottom:20px;
-  }
-
-  .portfolio-nav {
-    align-items:flex-start;
-  }
-
-  .nav-links {
-    gap:12px 16px;
-    justify-content:flex-end;
-    flex-wrap:wrap;
-    font-size:12px;
-  }
-
-  .wordmark {
-    font-size:24px;
-  }
-
   .portfolio-footer {
     flex-wrap:wrap;
   }

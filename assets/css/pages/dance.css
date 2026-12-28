@@ -20,8 +20,6 @@ body#top:has(.veranda) {
 body#top:has(.veranda) .portfolio-header {
   position:absolute;
   inset:0 0 auto;
-  max-width:none;
-  padding:clamp(14px,3vh,32px) 5.4vw;
   background:linear-gradient(#100a07bf,transparent);
 }
 body#top .dance-page {

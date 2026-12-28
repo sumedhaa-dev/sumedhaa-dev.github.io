@@ -1,7 +1,7 @@
 import settings from '@params'
 import { clamp, smooth } from './math.js'
 import { lunarPhase } from './astronomy.js'
-import { twilight, transitionTo } from '../lighting.js'
+import { daylight, blendLighting, transitionTo } from '../lighting.js'
 import { createMoon } from './moon.js'
 import { createFerry } from './ferry.js'
 import { createSky } from './sky.js'
@@ -35,6 +35,7 @@ function startHarbour() {
   const dolphins = createDolphins(settings.dolphins)
   let width, height
   let phase, transition, hour, displayedHour
+  let lighting, targetLighting
   let frame, last = -100
 
   button.addEventListener('scenechange', () => {
@@ -47,8 +48,9 @@ function startHarbour() {
     phase = lunarPhase(now)
     const clock = button.updateScene(now, phase.lit)
     hour = clock.manual ? settings.presets[clock.manual] : clock.hour
+    targetLighting = daylight(hour, settings)
     if (from !== undefined && !reduced.matches) {
-      transition = { ...transitionTo(from, hour, settings), start: performance.now() }
+      transition = { ...transitionTo(from, hour, settings), lighting, start: performance.now() }
     }
 
     paint(performance.now())
@@ -68,18 +70,23 @@ function startHarbour() {
     const t = reduced.matches ? 0 : time / 1000
     const ctx = context
     ctx.clearRect(0, 0, width, height)
-    // Use one clock for the sky, solar arc, reflections, lamps and ferry.
     displayedHour = hour
+    let next = targetLighting
     if (transition) {
-      const progress = clamp((time-transition.start)/transition.duration)
-      displayedHour = transition.from + (transition.to-transition.from)*smooth(progress)
+      const progress = smooth((time - transition.start) / transition.duration)
+      displayedHour = transition.from + (transition.to - transition.from) * progress
+      next = blendLighting(transition.lighting, targetLighting, progress)
       if (progress === 1) transition = null
     }
-    const sky = twilight(displayedHour, settings)
-    const warmth = smooth((displayedHour - 13)/4.5)
-    sunset.style.opacity = warmth
-    // Keep text legible while the button is transitioning to the next scene.
-    root.classList.toggle('harbour-dark-ink', sky < .5)
+
+    const { sky, warmth } = next
+    if (sky !== lighting?.sky || warmth !== lighting?.warmth) {
+      root.style.setProperty('--night-mix', sky * 100 + '%')
+      root.style.setProperty('--sunset-mix', warmth * 100 + '%')
+      sunset.style.opacity = warmth
+      root.classList.toggle('harbour-dark-ink', sky < 0.5)
+    }
+    lighting = next
     const view = { sky, width, height, phase, warmth, displayedHour }
     drawNightSky(ctx, view)
     drawLights(ctx, view)

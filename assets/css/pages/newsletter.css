@@ -13,7 +13,6 @@ body:has(.letters) .portfolio-header { width:100%; background:var(--paper); }
 body:has(.letters) .main { width:100%; flex:1; display:flex; flex-direction:column; }
 body:has(.letters) .portfolio-nav :is(.nav-links,a),body .letters a { color:var(--pine); }
 body:has(.letters) a:focus-visible { outline-color:currentColor; }
-body:has(.letters) .nav-links a:last-child { text-decoration:underline; text-underline-offset:6px; }
 .letters { width:min(88%,930px); margin:auto; padding:clamp(40px,7vh,96px) 0; }
 .letters-intro { text-align:center; }
 .letters h1 img { width:min(100%,700px); height:auto; display:block; margin:auto; }
