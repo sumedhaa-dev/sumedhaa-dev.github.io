@@ -30,6 +30,7 @@ map:
     - Tamil Nadu
     - Telangana
     - Uttar Pradesh
+    - Uttarakhand
   places:
     - name: Las Vegas
       country: United States
@@ -323,3 +324,11 @@ map:
       category: Within India
       latitude: 13.0827
       longitude: 80.2707
+    - name: Rishikesh
+      country: India
+      region: India
+      state: Uttarakhand
+      category: Within India
+      latitude: 30.0869
+      longitude: 78.2676
+      url: /travel/river-rafting-in-rishikesh/

@@ -1,5 +1,6 @@
 ---
 title: Jaisalmer
+draft: true
 travelCategory: Within India
 summary: A journey through the golden city of Rajasthan.
 weight: 50

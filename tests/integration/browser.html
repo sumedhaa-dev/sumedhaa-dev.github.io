@@ -59,15 +59,47 @@ function navigation(doc) {
   }).join(' ')
 }
 
+function testMenu(doc, width) {
+  const toggle = doc.querySelector('.menu-toggle')
+  const dialog = doc.querySelector('#mobile-menu')
+  const links = [...doc.querySelectorAll('.nav-links a')]
+  if (width > 680) {
+    check(!toggle.offsetWidth && links.every(a => a.offsetWidth), 'Desktop navigation')
+    return
+  }
+  check(toggle.offsetWidth && links.every(a => !a.offsetWidth), 'Mobile navigation')
+  toggle.click()
+  check(dialog.open && toggle.ariaExpanded === 'true', 'Menu did not open')
+  check(links.length === 5 && links.every(a => a.offsetHeight >= 44), 'Mobile destinations')
+  check(dialog.querySelectorAll('.menu-profiles a').length === 2, 'Menu profiles')
+  check(dialog.scrollWidth <= dialog.clientWidth, 'Menu overflow')
+  check(doc.activeElement === toggle, 'Close button focus')
+  check(toggle.nextElementSibling.contains(links[0]), 'Menu tab order')
+  const panel = doc.querySelector('.journey-panel.is-current')
+  if (panel) {
+    dialog.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true }))
+    check(panel.classList.contains('is-current'), 'Menu scroll changed chapter')
+  }
+  if (width === 320) dialog.dispatchEvent(new Event('cancel'))
+  else toggle.click()
+  check(!dialog.open && doc.activeElement === toggle, 'Menu focus restoration')
+}
+
 async function testWidth(width) {
   frame.width = width
   sessionStorage.setItem('harbour-scene', 'sunrise')
   const home = await visit('/')
+  const profiles = [...home.querySelectorAll('.home-profiles a')]
+  for (const label of ['LinkedIn', 'GitHub']) {
+    check(profiles.some(a => a.textContent.startsWith(label) && a.protocol === 'https:' && a.offsetWidth), 'Missing ' + label)
+  }
+  testMenu(home, width)
   const menu = navigation(home)
   const logo = home.querySelector('.wordmark svg')
   const logoColor = () => frame.contentWindow.getComputedStyle(logo).color
   const restingColor = logoColor()
   for (const item of home.querySelectorAll('.portfolio-nav a, .portfolio-nav button')) {
+    if (!item.offsetWidth) continue
     item.focus()
     if (item.contains(logo)) check(logoColor() !== restingColor, 'Missing home link color change')
     const style = frame.contentWindow.getComputedStyle(item)
@@ -106,6 +138,7 @@ async function testWidth(width) {
 
   for (const path of ['/story/', '/resume/', '/dance/', '/travel/', '/newsletter/']) {
     const doc = await visit(path)
+    testMenu(doc, width)
     const actual = navigation(doc)
     check(actual === menu, 'Navbar mismatch: ' + actual + ' vs ' + menu)
     check(doc.querySelector('.nav-links [aria-current="page"]')?.pathname === path, 'Active link')
@@ -126,7 +159,7 @@ try {
   testLighting()
   check(lunarPhase(new Date(2024, 3, 8)).lit === 0, 'New moon')
   check(lunarPhase(new Date(2024, 3, 23)).lit > .98, 'Full moon')
-  for (const width of [320, 390, 768, 1440]) await testWidth(width)
+  for (const width of [320, 390, 681, 768, 1440]) await testWidth(width)
   result.textContent = 'Passed'
 } catch (error) {
   result.textContent += ' — ' + error.message

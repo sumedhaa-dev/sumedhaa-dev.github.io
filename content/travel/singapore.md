@@ -1,5 +1,6 @@
 ---
 title: Singapore
+draft: true
 travelCategory: International Trips
 summary: Notes and photos from a trip to Singapore.
 weight: 30

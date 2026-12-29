@@ -13,8 +13,6 @@
   <p class="work-summary">{{ $home.story.copy }}</p>
   <div class="harbour-links">
     {{ partial "components/resume-link.html" (dict "direct" true) }}
-    {{ range where $data.profile.socials "show_on_home" true }}
-      <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }} <span aria-hidden="true">↗</span></a>
-    {{ end }}
+    {{ partial "components/home-profiles.html" $data.profile }}
   </div>
 </section>

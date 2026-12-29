@@ -33,7 +33,7 @@ If you change the site’s name, update both `data/profile.yml` and `config/_def
 hugo new content/travel/my-trip.md
 ```
 
-The travel archetype starts with `Within India`; change `travelCategory` to `International Trips` for an overseas trip. Posts are drafts by default. Keep original photos outside the repository. Follow the [photo privacy guide](PHOTO-PRIVACY.md) to prepare a public copy.
+The travel archetype starts with `Within India`; change `travelCategory` to `International Trips` for an overseas trip. Set `draft: true` in the story’s front matter to hide it (the default) or `draft: false` to publish it. Map destinations remain visible and link only to published stories. Preview the public view with `hugo server` and include drafts with `hugo server -D`. Keep original photos outside the repository. Follow the [photo privacy guide](PHOTO-PRIVACY.md) to prepare a public copy.
 
 ```sh
 python3 scripts/privacy/import_photo.py "$HOME/Pictures/Portfolio Originals/Travel/photo.jpg" travel evening-walk

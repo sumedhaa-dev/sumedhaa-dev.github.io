@@ -10,9 +10,16 @@
 
   {{ $posts := .RegularPages.ByWeight }}
   {{ $categories := (partialCached "site-data.html" .).travel.categories }}
+  {{ $visible := slice }}
+  {{ range $posts }}
+    {{ $visible = $visible | append .Params.travelCategory }}
+  {{ end }}
+  {{ $categories = where $categories "title" "in" $visible }}
+  {{ if gt (len $categories) 1 }}
   <nav class="travel-category-nav" aria-label="{{ i18n "travelCategories" }}">
     {{ range $categories }}<a href="#{{ .slug }}">{{ .title }}</a>{{ end }}
   </nav>
+  {{ end }}
 
   {{ range $categories }}
   {{ $category := . }}
@@ -22,7 +29,6 @@
       <p class="eyebrow">{{ $category.intro }}</p>
       <h2>{{ $category.title }}</h2>
     </header>
-    {{ if $categoryPosts }}
     <div class="writing-grid travel-post-grid">
       {{ range $categoryPosts }}
       <a class="writing-card" href="{{ .RelPermalink }}">
@@ -33,9 +39,6 @@
       </a>
       {{ end }}
     </div>
-    {{ else }}
-    <p class="travel-empty">{{ i18n "travelEmpty" }}</p>
-    {{ end }}
   </section>
   {{ end }}
   {{ partial "navigation/page-neighbors.html" . }}

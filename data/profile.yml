@@ -5,6 +5,7 @@ socials:
     show_on_home: true
     url: https://www.linkedin.com/in/sumedhaa/
   - label: GitHub
+    show_on_home: true
     url: https://github.com/sumedhaa-dev
   - label: X
     url: https://x.com/Sumedhaa1

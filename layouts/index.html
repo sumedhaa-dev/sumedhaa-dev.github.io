@@ -31,9 +31,9 @@
           </span>
         </span><span class="pronunciation" title="{{ $profile.reading }}">{{ $profile.ipa }}</span></p>
         <p class="harbour-intro">{{ $hero.introduction }}</p>
-        <div class="harbour-links">
-          <a href="#chapters">{{ $hero.resume_label }} <span aria-hidden="true">↓</span></a>
+        <div class="harbour-links home-contact">
           <a href="mailto:{{ $profile.email }}">{{ i18n "contact" }}</a>
+          <span class="home-profiles">{{ partial "components/home-profiles.html" $profile }}</span>
         </div>
       </div>
       {{ partial "components/story-sections.html" . }}

@@ -1,4 +1,4 @@
-{{ range (partialCached "site-data.html" .).navigation.main }}
+{{ range $index, $link := (partialCached "site-data.html" .).navigation.main }}
   {{ $url := .url | relURL }}
-  <a href="{{ $url }}"{{ if eq $.RelPermalink $url }} aria-current="page"{{ else if hasPrefix $.RelPermalink $url }} aria-current="location"{{ end }}>{{ .label }}</a>
+  <a style="--order:{{ $index }}" href="{{ $url }}"{{ if eq $.RelPermalink $url }} aria-current="page"{{ else if hasPrefix $.RelPermalink $url }} aria-current="location"{{ end }}>{{ .label }}</a>
 {{ end }}

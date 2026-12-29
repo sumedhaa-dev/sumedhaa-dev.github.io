@@ -1,5 +1,6 @@
 ---
 title: Malaysia
+draft: true
 travelCategory: International Trips
 summary: Notes and photos from a trip to Malaysia.
 weight: 40

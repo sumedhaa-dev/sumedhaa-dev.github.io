@@ -2,14 +2,14 @@
 .resume-canopy-slot {
   position:relative;
   width:100%;
-  height:clamp(105px, 16vw, 220px);
+  height:clamp(64px, 12vw, 150px);
   margin:0 auto 12px;
 }
 .resume-canopy-slot .resume-timeline-sprig {
   top:50%;
   left:50%;
   display:block;
-  width:min(1500px, calc(100vw - 80px), 100%);
+  width:min(750px, max(320px, 60vw), 100%);
   height:auto;
   transform:translate(-50%, -50%);
 }

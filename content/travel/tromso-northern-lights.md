@@ -1,5 +1,6 @@
 ---
 title: Tromsø and the Northern Lights
+draft: true
 travelCategory: International Trips
 summary: A journey to Tromsø with the northern lights in mind.
 weight: 20

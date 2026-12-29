@@ -1,5 +1,6 @@
 ---
 title: A Birthday in Goa
+draft: true
 travelCategory: Within India
 summary: Celebrating a birthday by the sea in Goa.
 weight: 60

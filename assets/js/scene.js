@@ -59,7 +59,7 @@ button.updateScene = update
 update()
 button.addEventListener('click', () => select(nextScene(root.dataset.scene)))
 button.addEventListener('keydown', event => {
-  if (event.key === 'Escape') select(null)
+  if (event.key === 'Escape' && !button.closest('dialog')) select(null)
 })
 window.addEventListener('pageshow', event => {
   if (!event.persisted) return

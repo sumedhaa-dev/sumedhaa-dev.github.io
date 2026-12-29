@@ -5,5 +5,16 @@
       {{ partial "navigation/links.html" . }}
     </div>
     {{ partial "components/scene-button.html" . }}
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" hidden>
+      <span>{{ i18n "menu" }}</span><span>{{ i18n "closeMenu" }}</span>
+      <i aria-hidden="true"></i>
+    </button>
   </nav>
+  <dialog id="mobile-menu" aria-label="{{ i18n "nav" }}">
+    <div class="menu-profiles">
+      {{ partial "components/home-profiles.html" (partialCached "site-data.html" .).profile }}
+    </div>
+  </dialog>
+  {{ $menu := resources.Get "js/menu.js" | js.Build (dict "minify" true) }}
+  <script>{{ $menu.Content | safeJS }}</script>
 </header>

@@ -1,5 +1,6 @@
 ---
 title: A Solo Trip to the United States
+draft: true
 travelCategory: International Trips
 summary: A solo US trip made possible by the AWS All Builders Welcome Grant.
 weight: 10
